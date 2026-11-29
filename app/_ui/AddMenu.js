@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { CircleAlert, ImageUp, Plus } from "lucide-react";
+import { ImageUp, Plus } from "lucide-react";
+import Notice from "./Notice";
 import { KINDS } from "./kinds";
 import { startComponentUpload, startVisualUpload } from "./uploads";
 import { ACCEPT_ATTR, UPLOAD_HINT, hasFiles } from "@/lib/uploadClient";
@@ -180,16 +181,11 @@ export default function AddMenu({ onSubmit, variant }) {
           />
           {existing ? (
             <>
-              <p className="notice" role="status">
-                <span className="notice-icon" aria-hidden="true">
-                  <CircleAlert size={16} />
-                </span>
-                <span className="notice-text">
-                  {existing.savedAt
-                    ? `You saved this page on ${new Date(existing.savedAt).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}.`
-                    : existing.message}
-                </span>
-              </p>
+              <Notice>
+                {existing.savedAt
+                  ? `You saved this page on ${new Date(existing.savedAt).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}.`
+                  : existing.message}
+              </Notice>
               {/* A page you've captured can give up another block, so there
                   the other answer is a second capture rather than Cancel. */}
               <div className="add-pop-actions">

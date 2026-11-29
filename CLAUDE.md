@@ -2627,6 +2627,22 @@ The fill says which button is primary, not the weight. The dashboard's tabs
 and the Tags page's section heads stay 600: one is navigation, the other a
 heading. The Add box's answers share its width.
 
+**A button that names no colour is the browser's colour, which on an iPhone is
+blue.** Filters read as a link there. The same zero-specificity rule that gives
+controls the app's face gives buttons `color: inherit`.
+
+**A field under 16px makes an iPhone zoom the page and stay zoomed.** Saving a
+link from the Add box (14px) left the dashboard cropped off the right edge. On
+a touch screen (`pointer: coarse`) every field is 16px, with `!important`
+because a dozen field rules name their own size.
+
+**A phone's dashboard is the search and Filters, nothing else.** At 640px and
+under the tag and folder strips, the view switch, the tile sizes and the sort
+menu are hidden, and Filters opens with them at the top: `FilterModal`'s
+`choices` (sort and view; tile size on Visuals), drafted with the tags and
+applied by the same button. `.filter-choices` is hidden everywhere else, and
+Resources' Filters button shows on a phone even with no folders to filter.
+
 **Every button is a capsule in three kinds, and there is one tick.** Solid for the one
 main action (orange in a dialog or popover, ink on a page), filled grey for the rest, 30px
 for small ones in a row or panel. The block "Every button is a capsule" in `refined.css`
@@ -2659,8 +2675,11 @@ the icon held top-left at 10px from both edges (centred on a long note it
 belonged to neither), and the text trimmed with `text-box: trim-both cap
 alphabetic` -- a line box carries more room above the capitals than below the
 baseline and sat the words low -- then padded `(30px - 1cap) / 2` so the first
-line sits on the icon's middle. It sets no margin -- the caller does (`.add-pop .notice`). First worn by
-"You saved this page on…" in the Add box, and on /design under Feedback.
+line sits on the icon's middle. It sets no margin -- the caller does (`.add-pop .notice`, `.page-notice`). It is
+`app/_ui/Notice.js`, with an X opposite the icon when given `onClose`. Worn by
+"You saved this page on…" in the Add box and by a resource save that worked
+but couldn't be described; on /design under Feedback. A load that failed is
+still `.error`.
 
 **Clipboard writes have to start inside the click.** Safari ends the click's
 permission while the export is being fetched, so `fetch` then `writeText`

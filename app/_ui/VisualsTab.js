@@ -400,9 +400,18 @@ export default function VisualsTab({ allTags, groups, incomingQuery, onIncomingU
           allTags={filterOptions}
           groups={groups}
           selectedTagIds={selected}
+          choices={[
+            {
+              key: "size",
+              label: "Tile Size",
+              value: size,
+              options: SIZE_OPTIONS.map(({ id, label }) => ({ id, label })),
+            },
+          ]}
           onClose={() => setFiltersOpen(false)}
-          onApply={(next) => {
+          onApply={(next, picked) => {
             setSelected(next);
+            if (picked.size !== size) chooseSize(picked.size);
             setFiltersOpen(false);
           }}
         />

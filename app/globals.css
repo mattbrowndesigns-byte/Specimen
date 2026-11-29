@@ -2382,6 +2382,24 @@ h1 {
   margin-bottom: 12px;
 }
 
+/* The X sits in the corner opposite the icon, centred on it: a 32px button
+   beside a 30px square, pulled out a little so the text keeps its room. */
+.notice-close.notice-close {
+  flex-shrink: 0;
+  margin: -1px -6px -1px 0;
+}
+
+.page-notice {
+  margin-bottom: 16px;
+}
+
+/* Sort, view and tile size inside Filters are for a phone, where the controls
+   above the grid are folded away. Everywhere else they are on the page. */
+.filter-choices,
+.filters-btn.filters-btn-phone {
+  display: none;
+}
+
 .add-pop-actions {
   display: flex;
   justify-content: flex-end;

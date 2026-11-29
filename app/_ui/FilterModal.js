@@ -7,8 +7,15 @@ import ModalShell from "./ModalShell";
 // with, from groupsFor.
 //
 // Edits a draft copy so closing without applying leaves the grid untouched.
-export default function FilterModal({ allTags, selectedTagIds, onApply, onClose, groups }) {
+//
+// `choices` are the controls a phone has no room for beside the search -- sort,
+// view, tile size -- as { key, label, value, options: [{ id, label }] }. They
+// render only at phone width (`.filter-choices`), where the strips and
+// switches above the grid are hidden, and come back as the second argument
+// to onApply, applied with the tags so the one button means one thing.
+export default function FilterModal({ allTags, selectedTagIds, onApply, onClose, groups, choices = [] }) {
   const [draft, setDraft] = useState(new Set(selectedTagIds));
+  const [picked, setPicked] = useState(() => Object.fromEntries(choices.map((c) => [c.key, c.value])));
 
   function toggle(id) {
     setDraft((prev) => {
@@ -29,6 +36,28 @@ export default function FilterModal({ allTags, selectedTagIds, onApply, onClose,
       </div>
 
       <div className="modal-body">
+        {choices.length > 0 && (
+          <div className="filter-choices">
+            {choices.map((choice) => (
+              <section key={choice.key}>
+                <h3>{choice.label}</h3>
+                <div className="modal-options">
+                  {choice.options.map((option) => (
+                    <label key={option.id}>
+                      <input
+                        type="radio"
+                        name={`filter-${choice.key}`}
+                        checked={picked[choice.key] === option.id}
+                        onChange={() => setPicked((prev) => ({ ...prev, [choice.key]: option.id }))}
+                      />
+                      <span>{option.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+        )}
         {!allTags.some((t) => t.usage_count > 0) && (
           <p className="empty-small">Nothing to filter by yet. Tags appear here as you save things.</p>
         )}
@@ -60,7 +89,7 @@ export default function FilterModal({ allTags, selectedTagIds, onApply, onClose,
 
       <div className="modal-foot">
         <button onClick={() => setDraft(new Set())}>Clear</button>
-        <button className="modal-apply" onClick={() => onApply(draft)}>
+        <button className="modal-apply" onClick={() => onApply(draft, picked)}>
           Apply filters{draft.size > 0 ? ` (${draft.size})` : ""}
         </button>
       </div>

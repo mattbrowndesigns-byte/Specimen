@@ -567,9 +567,15 @@ export default function LibraryBrowser({
           allTags={sortedTags}
           groups={groups}
           selectedTagIds={selectedTagIds}
+          choices={[
+            { key: "sort", label: "Sort By", value: sort, options: SORTS },
+            { key: "view", label: "View", value: view, options: VIEWS },
+          ]}
           onClose={() => setFiltersOpen(false)}
-          onApply={(next) => {
+          onApply={(next, picked) => {
             setSelectedTagIds(next);
+            if (picked.sort !== sort) chooseSort(picked.sort);
+            if (picked.view !== view) chooseView(picked.view);
             setFiltersOpen(false);
           }}
         />

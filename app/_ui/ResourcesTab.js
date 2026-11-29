@@ -18,6 +18,7 @@ import SaveActions from "./SaveActions";
 import AddMenu from "./AddMenu";
 import ResourceModal from "./ResourceModal";
 import FilterModal from "./FilterModal";
+import Notice from "./Notice";
 import ResourceProgress from "./ResourceProgress";
 import ShareModal from "./ShareModal";
 import FeatureRotator from "./FeatureRotator";
@@ -380,11 +381,18 @@ export default function ResourcesTab({
 
   return (
     <>
-      {error && (
-        <p className="error">
-          {error} <button onClick={() => setError(null)}>Dismiss</button>
-        </p>
-      )}
+      {/* A save that half-worked is news, not a failure: the row is there.
+          Only a library that wouldn't load is an error. */}
+      {error &&
+        (error.startsWith("Saved") ? (
+          <Notice className="page-notice" onClose={() => setError(null)}>
+            {error}
+          </Notice>
+        ) : (
+          <p className="error">
+            {error} <button onClick={() => setError(null)}>Dismiss</button>
+          </p>
+        ))}
 
       {progress && (
         <ResourceProgress
@@ -405,12 +413,14 @@ export default function ResourcesTab({
         {/* The strip is a quick way in; this is the whole list at once, so a
             library with more folders than fit on one line doesn't make you
             scroll sideways to find out what's there. */}
-        {filterOptions.length > 0 && (
-          <button className="filters-btn" onClick={() => setFiltersOpen(true)}>
-            <SlidersHorizontal size={15} />
-            Filters{selected.size > 0 ? ` (${selected.size})` : ""}
-          </button>
-        )}
+        {/* On a phone it is always there, because sort and view live in it. */}
+        <button
+          className={`filters-btn${filterOptions.length ? "" : " filters-btn-phone"}`}
+          onClick={() => setFiltersOpen(true)}
+        >
+          <SlidersHorizontal size={15} />
+          Filters{selected.size > 0 ? ` (${selected.size})` : ""}
+        </button>
       </div>
 
       {/* The folders get their own line, like the tag strip on the other
@@ -778,9 +788,15 @@ export default function ResourcesTab({
           allTags={filterOptions}
           groups={groups}
           selectedTagIds={selected}
+          choices={[
+            { key: "sort", label: "Sort By", value: sort, options: SORTS },
+            { key: "view", label: "View", value: view, options: VIEWS },
+          ]}
           onClose={() => setFiltersOpen(false)}
-          onApply={(next) => {
+          onApply={(next, picked) => {
             setSelected(next);
+            if (picked.sort !== sort) chooseSort(picked.sort);
+            if (picked.view !== view) chooseView(picked.view);
             setFiltersOpen(false);
           }}
         />

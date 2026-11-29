@@ -200,6 +200,45 @@
   font-family: inherit;
 }
 
+/* Colour is the same story. A button that names no colour gets the browser's,
+   which on an iPhone is its own blue: the Filters button read as a link. */
+:where(:root[data-variant="refined"]) :where(button) {
+  color: inherit;
+}
+
+/* An iPhone zooms the whole page in when you tap a field set below 16px, and
+   doesn't zoom back out, so saving a link left the dashboard cropped off the
+   right edge. Any touch screen gets 16px in every field; the important is
+   there because a dozen field rules name their own size. */
+@media (pointer: coarse) {
+  :root[data-variant="refined"] :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+    font-size: 16px !important;
+  }
+}
+
+/* A phone gets the search and Filters and nothing else above the grid. The
+   tag and folder strips, the view switch, the tile sizes and the sort menu all
+   live inside Filters there: three rows of controls on a 375px screen was a
+   control panel with a library under it. */
+@media (max-width: 640px) {
+  :root[data-variant="refined"] {
+    & main.page:has(> .tab-switcher) {
+      & :is(.chip-strip, .folder-bar),
+      & .results-controls :is(.view-switch, .sort-menu, .size-switch) {
+        display: none;
+      }
+    }
+
+    & .filter-choices {
+      display: block;
+    }
+
+    & .filters-btn.filters-btn-phone {
+      display: inline-flex;
+    }
+  }
+}
+
 :root[data-variant="refined"] {
 
   /* Focus you can see, on every control, in one colour. The original had a

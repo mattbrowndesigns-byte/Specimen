@@ -21,7 +21,7 @@ export const MIN_COLUMN = SIZES.medium;
 // A phone's board is about 350px, under even Small's minimum, so every size
 // came out one tile across: a board you scroll one picture at a time. Below
 // PHONE_WIDTH the sizes mean three, two and one across instead.
-const PHONE_WIDTH = 600;
+export const PHONE_WIDTH = 600;
 const PHONE_COLUMNS = { [SIZES.small]: 3, [SIZES.medium]: 2, [SIZES.large]: 1 };
 
 function columnsFor(width, minColumn) {

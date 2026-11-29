@@ -2439,11 +2439,23 @@ tags is queued for them; a whole-project describe only tags what has none.
 **The lightbox is `100dvh`, and on a phone its arrows are under the picture.**
 At `100vh` an iPhone counted the space Safari's bars cover, the box came out
 taller than the screen, and being centred it lost its top row -- close and
-Details -- above the edge. At 640px and under the arrows sit side by side
-below the caption, both always drawn with the missing one disabled so neither
-moves, and a clear sideways swipe on the stage does the same. On a touch
+Details -- above the edge. At 640px and under the arrows sit side by side,
+pinned 32px off the foot of the screen in the stage's 92px bottom padding --
+under the caption they rode up and down with each picture's height. Both are
+always drawn, the missing one disabled, so neither moves. A clear sideways
+swipe does the same, on a video too except one starting in its bottom
+`VIDEO_BAR_PX` (64), where a drag is a scrub: ignoring videos outright meant
+no swipe on clips, which is most of what gets opened. On a touch
 screen the board's tiles carry no caption and no buttons: there is no hover to
 reveal them, and two across the words covered the work.
+
+**On a phone a `.pick-head` puts its badge on a row of its own.** Between the
+badge and All Visuals the title ran to three lines, the badge centred on all
+three and the button broke in two. At 640px and under it is a grid: badge and
+button (where there is one) on top, the title and note full width beneath, on
+the saved page, the picker and the crop page alike. A saved page's board also
+never gets more columns than it has pictures there, or a one-image save sat in
+half the width beside an empty column.
 
 **The lightbox's Details panel is a drawer, kept mounted to close.**
 `.lightbox-panel-holder` animates its width from 0 to 400px with the panel

@@ -2545,6 +2545,23 @@
 
   & .saved-head .saved-all {
     margin-left: auto;
+    white-space: nowrap;
+  }
+
+  /* A phone gives the title the whole width. Squeezed between the badge and
+     All Visuals it ran to three lines, the badge centred on all three and the
+     button broke onto two. So the badge (and the button, where there is one)
+     take a row of their own, and the title and its note sit under them. */
+  @media (max-width: 640px) {
+    & .pick-head {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      row-gap: 12px;
+      & > .favicon-badge { grid-column: 1; grid-row: 1; }
+      & > .pick-head-text { grid-column: 1 / -1; grid-row: 2; }
+      & > .saved-all { grid-column: 3; grid-row: 1; margin-left: 0; }
+    }
   }
 
   & .saved-earlier {

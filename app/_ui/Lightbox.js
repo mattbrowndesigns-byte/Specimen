@@ -30,6 +30,10 @@ const DETAILS_KEY = "specimen.visuals.details";
 // long after Hide so it can slide out rather than vanish.
 const PANEL_EXIT_MS = 380;
 
+// The height of a video's own control bar, measured off iOS Safari's: a swipe
+// that starts in it is a scrub, not a step to the next picture.
+const VIDEO_BAR_PX = 64;
+
 // `items` is the board's list (for instant image, title and credit while the
 // full record loads), `sequence` the ids to walk, `startId` the one opened.
 // `onChange(id)` lets the host keep the address bar in step; `onDeleted(id)`
@@ -532,20 +536,28 @@ export default function Lightbox({ items, sequence, startId, onClose, onChange, 
             if (e.target === e.currentTarget) onClose();
           }}
           /* A sideways swipe is the phone's way between pictures. Only a
-             clearly horizontal one, so scrolling a tall caption or scrubbing
-             a video's bar doesn't flip the picture. */
+             clearly horizontal one, so scrolling a tall caption doesn't flip
+             the picture. A video counts too -- most of what gets opened here
+             is a clip, and ignoring the whole of one meant the swipe didn't
+             work at all on them -- except a touch that starts on its control
+             bar, where a sideways drag is scrubbing. */
           onTouchStart={(e) => {
             const t = e.touches[0];
+            const video = e.target.closest?.("video");
+            if (video && t.clientY > video.getBoundingClientRect().bottom - VIDEO_BAR_PX) {
+              swipe.current = null;
+              return;
+            }
             swipe.current = { x: t.clientX, y: t.clientY };
           }}
           onTouchEnd={(e) => {
             const start = swipe.current;
             swipe.current = null;
-            if (!start || e.target.closest?.("video")) return;
+            if (!start) return;
             const t = e.changedTouches[0];
             const dx = t.clientX - start.x;
             const dy = t.clientY - start.y;
-            if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+            if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
             if (dx < 0 && nextId) setId(nextId);
             if (dx > 0 && prevId) setId(prevId);
           }}

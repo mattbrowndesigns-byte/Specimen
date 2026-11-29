@@ -10153,30 +10153,38 @@ a.card {
 }
 
 /* On a phone the arrows sit side by side under the picture instead of over
-   its edges, where they covered the work and each other's thumbs. A swipe
-   does the same (Lightbox.js). The picture gives up the room they take. */
+   its edges, where they covered the work and each other's thumbs. They are
+   pinned to the foot of the screen rather than following the caption: under
+   the caption they rode up and down with every picture's height, so the
+   button you had just pressed was somewhere else the next time. The stage's
+   bottom padding is their row, and the picture is centred in what is left.
+   A swipe does the same (Lightbox.js). */
 @media (max-width: 640px) {
   .lightbox-stage {
-    flex-wrap: wrap;
-    align-content: center;
-    column-gap: 12px;
-  }
-
-  .lightbox-figure {
-    flex-basis: 100%;
+    padding: 0 16px 92px;
   }
 
   .lightbox-image {
-    max-height: calc(100dvh - 66px - 16px - 76px - 64px);
+    max-height: calc(100vh - 66px - 92px - 76px - 16px);
+    max-height: calc(100dvh - 66px - 92px - 76px - 16px);
   }
 
   .lightbox-nav {
-    position: static;
-    transform: none;
-    margin-top: 16px;
+    top: auto;
+    bottom: 32px;
     width: 44px;
     height: 44px;
+    transform: none;
     background: rgba(255, 255, 255, 0.1);
+  }
+
+  .lightbox-prev {
+    left: calc(50% - 50px);
+  }
+
+  .lightbox-next {
+    right: auto;
+    left: calc(50% + 6px);
   }
 
   .lightbox-nav:disabled {

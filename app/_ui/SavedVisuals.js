@@ -5,7 +5,7 @@ import Favicon from "./Favicon";
 import Lightbox from "./Lightbox";
 import SaveActions from "./SaveActions";
 import VisualMedia, { ClipBadge } from "./VisualMedia";
-import { GAP, MasonrySkeleton, SEQUENCE_KEY, layout, useColumns } from "./masonry";
+import { GAP, MasonrySkeleton, PHONE_WIDTH, SEQUENCE_KEY, layout, useColumns } from "./masonry";
 import { holdDemoVisuals } from "./demoState";
 
 // What you just kept, on its own. Saving used to land you on the whole board,
@@ -124,7 +124,11 @@ export default function SavedVisuals({ project, justSaved }) {
 
 function Board({ visuals, onOpen, setAll }) {
   const [el, setEl] = useState(null);
-  const columns = useColumns(el);
+  // A save is often one or two images, and on a phone the board is two
+  // across, so a single save sat in half the width beside an empty column.
+  // There, a save never gets more columns than it has pictures.
+  const board = useColumns(el);
+  const columns = el && el.clientWidth < PHONE_WIDTH ? Math.max(1, Math.min(board, visuals.length)) : board;
   const laidOut = useMemo(() => layout(visuals, columns), [visuals, columns]);
   return (
     <div className="visual-board" ref={setEl} style={{ "--board-gap": `${GAP}px` }}>

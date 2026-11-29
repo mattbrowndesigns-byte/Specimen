@@ -7776,6 +7776,36 @@ a.card {
   overflow: hidden;
 }
 
+/* A summary and its More. The button sits over the row's stretched link, like
+   the chips and controls do, so it opens the sentence rather than the site. */
+.summary-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.summary-more.summary-more {
+  position: relative;
+  z-index: 1;
+  font-size: var(--type-small);
+  color: var(--text-muted);
+}
+
+@media (hover: hover) {
+  .summary-more.summary-more:hover {
+    color: var(--text);
+  }
+}
+
+.resource-summary.is-open,
+.resource-card-summary.is-open {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
 .resource-card .resource-tags {
   margin-top: auto;
   padding-top: 12px;
@@ -8892,9 +8922,14 @@ a.card {
   }
 }
 
+/* On a touch screen the board is the pictures and nothing on them. The
+   caption used to show on every tile, since there is no hover to reveal it,
+   and on a phone two across the words covered the work; the lightbox a tap
+   opens has the title, the credit, the heart and the bookmark. */
 @media (hover: none) {
-  .visual-card-caption {
-    opacity: 1;
+  .visual-card-caption,
+  .visual-card-wrap .card-actions {
+    display: none;
   }
 }
 
@@ -9494,7 +9529,11 @@ a.card {
   flex-direction: row;
   width: 100vw;
   max-width: none;
+  /* The visible height, not 100vh: on an iPhone 100vh counts the space
+     Safari's bars cover, the box came out taller than the screen, and being
+     centred it lost its top row -- close and Details -- above the edge. */
   height: 100vh;
+  height: 100dvh;
   max-height: none;
   margin: 0;
   padding: 0;
@@ -9582,6 +9621,7 @@ a.card {
   height: auto;
   max-width: 100%;
   max-height: calc(100vh - 66px - 24px - 76px);
+  max-height: calc(100dvh - 66px - 24px - 76px);
   object-fit: contain;
   border-radius: 4px;
 }
@@ -9629,6 +9669,10 @@ a.card {
   transform: translateY(-50%);
 }
 
+.lightbox-nav:disabled {
+  visibility: hidden;
+}
+
 .lightbox-prev {
   left: 16px;
 }
@@ -9643,6 +9687,7 @@ a.card {
   flex: none;
   width: min(400px, 100vw);
   height: 100vh;
+  height: 100dvh;
   overflow-y: auto;
   padding: 20px;
   background: var(--surface);
@@ -9665,6 +9710,7 @@ a.card {
   justify-content: flex-end;
   width: 0;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   transition: width 0.38s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -10103,6 +10149,40 @@ a.card {
   .lightbox-panel {
     width: 100vw;
     border-left: none;
+  }
+}
+
+/* On a phone the arrows sit side by side under the picture instead of over
+   its edges, where they covered the work and each other's thumbs. A swipe
+   does the same (Lightbox.js). The picture gives up the room they take. */
+@media (max-width: 640px) {
+  .lightbox-stage {
+    flex-wrap: wrap;
+    align-content: center;
+    column-gap: 12px;
+  }
+
+  .lightbox-figure {
+    flex-basis: 100%;
+  }
+
+  .lightbox-image {
+    max-height: calc(100dvh - 66px - 16px - 76px - 64px);
+  }
+
+  .lightbox-nav {
+    position: static;
+    transform: none;
+    margin-top: 16px;
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .lightbox-nav:disabled {
+    visibility: visible;
+    opacity: 0.3;
+    cursor: default;
   }
 }
 

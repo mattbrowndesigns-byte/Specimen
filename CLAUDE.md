@@ -1028,6 +1028,13 @@ needed no change. `folder` points at one `resource_type` tag, and the share
 route checks that facet explicitly: without it a link could point at an
 aesthetic and render an empty page.
 
+**A cut-off resource summary has More, not an info button.** A resource has
+no viewer for a Details panel to sit beside, and a fourth icon beside Edit
+would have opened a second panel holding the same things. `ClampedSummary`
+shows More only when the clamp is hiding something (it measures), expands in
+place, and lifts over the row's stretched link so it opens the sentence rather
+than the site. List and card views; headlines stay title-only.
+
 **Sharing a single resource was asked for and deliberately not built.** A
 resource *is* a URL. "Sharing" one is sending that URL, which is what the row's
 title already is — a share page wrapping one link would be a redirect with
@@ -2428,6 +2435,15 @@ no medium facet, so they don't get one.
 An image the AI passes over gets no tags, so keeping it anyway used to leave
 it bare. Posts are sorted with `describeOnly`, and anything else kept without
 tags is queued for them; a whole-project describe only tags what has none.
+
+**The lightbox is `100dvh`, and on a phone its arrows are under the picture.**
+At `100vh` an iPhone counted the space Safari's bars cover, the box came out
+taller than the screen, and being centred it lost its top row -- close and
+Details -- above the edge. At 640px and under the arrows sit side by side
+below the caption, both always drawn with the missing one disabled so neither
+moves, and a clear sideways swipe on the stage does the same. On a touch
+screen the board's tiles carry no caption and no buttons: there is no hover to
+reveal them, and two across the words covered the work.
 
 **The lightbox's Details panel is a drawer, kept mounted to close.**
 `.lightbox-panel-holder` animates its width from 0 to 400px with the panel

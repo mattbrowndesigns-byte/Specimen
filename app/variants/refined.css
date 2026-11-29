@@ -258,7 +258,7 @@
         grid-row: 1;
       }
 
-      & :is(.resource-summary, .resource-tags) {
+      & :is(.summary-block, .resource-summary-pending, .resource-tags) {
         grid-column: 2 / 4;
       }
     }

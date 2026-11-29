@@ -183,6 +183,7 @@ export default function Lightbox({ items, sequence, startId, onClose, onChange, 
   const [allTags, setAllTags] = useState([]);
   const [groups, setGroups] = useState(BUILT_IN_GROUPS);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const swipe = useRef(null);
   const [titleDraft, setTitleDraft] = useState("");
   const [summaryDraft, setSummaryDraft] = useState("");
   const [notesDraft, setNotesDraft] = useState("");
@@ -530,6 +531,24 @@ export default function Lightbox({ items, sequence, startId, onClose, onChange, 
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
+          /* A sideways swipe is the phone's way between pictures. Only a
+             clearly horizontal one, so scrolling a tall caption or scrubbing
+             a video's bar doesn't flip the picture. */
+          onTouchStart={(e) => {
+            const t = e.touches[0];
+            swipe.current = { x: t.clientX, y: t.clientY };
+          }}
+          onTouchEnd={(e) => {
+            const start = swipe.current;
+            swipe.current = null;
+            if (!start || e.target.closest?.("video")) return;
+            const t = e.changedTouches[0];
+            const dx = t.clientX - start.x;
+            const dy = t.clientY - start.y;
+            if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+            if (dx < 0 && nextId) setId(nextId);
+            if (dx > 0 && prevId) setId(prevId);
+          }}
         >
           <figure className="lightbox-figure">
             {/* A video plays as the case study played it: muted, looping,
@@ -552,28 +571,30 @@ export default function Lightbox({ items, sequence, startId, onClose, onChange, 
             </figcaption>
           </figure>
 
-          {prevId && (
-            <button
-              type="button"
-              className="lightbox-nav lightbox-prev"
-              onClick={() => setId(prevId)}
-              aria-label="Previous visual"
-              data-tip="Previous (←)"
-            >
-              <ChevronLeft size={24} />
-            </button>
-          )}
-          {nextId && (
-            <button
-              type="button"
-              className="lightbox-nav lightbox-next"
-              onClick={() => setId(nextId)}
-              aria-label="Next visual"
-              data-tip="Next (→)"
-            >
-              <ChevronRight size={24} />
-            </button>
-          )}
+          {/* Both are always drawn and the missing one disabled: on a phone
+              they sit side by side under the picture, and a lone arrow would
+              move each time the other one came and went. Over the picture's
+              edges a disabled one is hidden instead. */}
+          <button
+            type="button"
+            className="lightbox-nav lightbox-prev"
+            onClick={() => prevId && setId(prevId)}
+            disabled={!prevId}
+            aria-label="Previous visual"
+            data-tip="Previous (←)"
+          >
+            <ChevronLeft size={24} />
+          </button>
+          <button
+            type="button"
+            className="lightbox-nav lightbox-next"
+            onClick={() => nextId && setId(nextId)}
+            disabled={!nextId}
+            aria-label="Next visual"
+            data-tip="Next (→)"
+          >
+            <ChevronRight size={24} />
+          </button>
         </div>
       </div>
 

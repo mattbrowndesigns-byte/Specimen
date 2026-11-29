@@ -19,6 +19,7 @@ import AddMenu from "./AddMenu";
 import ResourceModal from "./ResourceModal";
 import FilterModal from "./FilterModal";
 import Notice from "./Notice";
+import ClampedSummary from "./ClampedSummary";
 import ResourceProgress from "./ResourceProgress";
 import ShareModal from "./ShareModal";
 import FeatureRotator from "./FeatureRotator";
@@ -620,7 +621,7 @@ export default function ResourcesTab({
               {describing.has(resource.id) || resource.demoDescribing ? (
                 <span className="resource-card-summary resource-summary-pending">Describing…</span>
               ) : (
-                resource.summary && <span className="resource-card-summary">{resource.summary}</span>
+                resource.summary && <ClampedSummary className="resource-card-summary" text={resource.summary} />
               )}
 
               {(resource.tags || []).length > 0 && (
@@ -677,7 +678,7 @@ export default function ResourcesTab({
                   </span>
                 ) : (
                   resource.summary && (
-                    <span className="resource-summary">{resource.summary}</span>
+                    <ClampedSummary className="resource-summary" text={resource.summary} />
                   )
                 )}
 

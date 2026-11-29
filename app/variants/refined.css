@@ -209,9 +209,10 @@
 /* An iPhone zooms the whole page in when you tap a field set below 16px, and
    doesn't zoom back out, so saving a link left the dashboard cropped off the
    right edge. Any touch screen gets 16px in every field; the important is
-   there because a dozen field rules name their own size. */
+   there because a dozen field rules name their own size. A record's title is
+   left out: it is a field, but a 28px one. */
 @media (pointer: coarse) {
-  :root[data-variant="refined"] :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+  :root[data-variant="refined"] :is(input:not([type="checkbox"]):not([type="radio"]), textarea:not(.name-input), select) {
     font-size: 16px !important;
   }
 }
@@ -231,6 +232,35 @@
 
     & .filter-choices {
       display: block;
+    }
+
+    /* A resource row's three controls took a column all the way down, which
+       left the summary a 180px ribbon. They stay beside the title; the
+       sentence and the tags run under both. */
+    & .resource-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      column-gap: 10px;
+      row-gap: 5px;
+      align-items: start;
+
+      & > .resource-body {
+        display: contents;
+      }
+
+      & .resource-head {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      & > .resource-actions {
+        grid-column: 3;
+        grid-row: 1;
+      }
+
+      & :is(.resource-summary, .resource-tags) {
+        grid-column: 2 / 4;
+      }
     }
 
     & .filters-btn.filters-btn-phone {
@@ -803,12 +833,6 @@
     & .row-item .card-tags {
       grid-column: 1 / -1;
       margin-top: 12px;
-    }
-
-    /* A list row shows a set number of tags rather than measuring, so on a
-       phone they take a second line instead of being cut off. */
-    & .row-item .card-tags {
-      flex-wrap: wrap;
     }
   }
 

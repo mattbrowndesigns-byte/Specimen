@@ -18,6 +18,17 @@ export const SEQUENCE_KEY = "specimen.visuals.sequence";
 export const SIZES = { small: 180, medium: 240, large: 360 };
 export const MIN_COLUMN = SIZES.medium;
 
+// A phone's board is about 350px, under even Small's minimum, so every size
+// came out one tile across: a board you scroll one picture at a time. Below
+// PHONE_WIDTH the sizes mean three, two and one across instead.
+const PHONE_WIDTH = 600;
+const PHONE_COLUMNS = { [SIZES.small]: 3, [SIZES.medium]: 2, [SIZES.large]: 1 };
+
+function columnsFor(width, minColumn) {
+  if (width < PHONE_WIDTH && PHONE_COLUMNS[minColumn]) return PHONE_COLUMNS[minColumn];
+  return Math.max(1, Math.floor((width + GAP) / (minColumn + GAP)));
+}
+
 // Shortest-column-first, so items read across the top the way a list reads,
 // not down the first column the way CSS columns would put them. Every item
 // knows its own width and height, so nothing has to load before it's placed.
@@ -41,7 +52,7 @@ export function useColumns(el, minColumn = MIN_COLUMN) {
   useEffect(() => {
     if (!el) return undefined;
     const measure = () => {
-      setColumns(Math.max(1, Math.floor((el.clientWidth + GAP) / (minColumn + GAP))));
+      setColumns(columnsFor(el.clientWidth, minColumn));
     };
     measure();
     const observer = new ResizeObserver(measure);

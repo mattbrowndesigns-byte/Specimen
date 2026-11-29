@@ -247,27 +247,6 @@ export default function LibraryBrowser({
   const page = useMemo(() => ordered.slice(0, shown), [ordered, shown]);
   const remaining = ordered.length - page.length;
 
-  function renderTags(item, limit) {
-    const tags = item.tags || [];
-    if (!tags.length) return null;
-    const shown = limit ? tags.slice(0, limit) : tags;
-    const hidden = tags.length - shown.length;
-    return (
-      <div className="card-tags">
-        {shown.map((tag, i) => (
-          <span className={`chip${tag.is_approved ? "" : " chip-pending"}`} key={i}>
-            {tag.label}
-          </span>
-        ))}
-        {hidden > 0 && (
-          <a className="chip chip-more" href={adapter.href(item)}>
-            +{hidden} more
-          </a>
-        )}
-      </div>
-    );
-  }
-
   return (
     <>
       <div className="toolbar" data-tour="search">
@@ -491,7 +470,7 @@ export default function LibraryBrowser({
                   <span className="row-domain">{adapter.meta(item)}</span>
                 </span>
                 {item.summary && <p className="row-summary">{item.summary}</p>}
-                {renderTags(item, ROW_TAG_LIMIT)}
+                <TagRow tags={item.tags || []} href={adapter.href(item)} max={ROW_TAG_LIMIT} />
               </div>
               {/* One container, so the three of them share one gap. As
                   siblings of the row they inherited its 14px between the

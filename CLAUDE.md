@@ -2643,6 +2643,24 @@ menu are hidden, and Filters opens with them at the top: `FilterModal`'s
 applied by the same button. `.filter-choices` is hidden everywhere else, and
 Resources' Filters button shows on a phone even with no folders to filter.
 
+**The phone audit, and how to repeat it.** Every screen was shot at 390 x 844
+with Playwright from `video/node_modules` (touch on, the demo pass, the tour
+key set to `seen`), and each page checked for anything past the right edge.
+What it found and what changed: the bell's panel ran off the left edge, so it
+hangs from the bar edge to edge like the menu; Visuals went one tile across
+at every size, so below 600px the sizes mean three, two and one across
+(`PHONE_COLUMNS` in `masonry.js`); a resource row's controls took a column all
+the way down, so its summary and tags run under them; list rows measure their
+tags with `TagRow`'s `max` instead of wrapping a fixed four; the progress
+panel's "All features" link poked out of the panel below 900px and goes with
+the hidden tip; a record's title is `TitleField`, a textarea that grows, because
+an input can't wrap and a long name was cut off mid-word; and a component's
+date reads like a site's. Not fixed: iOS keeps `:hover` after a tap, so a
+tapped row stays highlighted -- the cure is gating hover rules on
+`(hover: hover)`, which touches most of the stylesheet. A tooltip that showed
+in the shots came from Playwright's mouse-style taps; `Tooltips.js` already
+ignores touch.
+
 **Every button is a capsule in three kinds, and there is one tick.** Solid for the one
 main action (orange in a dialog or popover, ink on a page), filled grey for the rest, 30px
 for small ones in a row or panel. The block "Every button is a capsule" in `refined.css`

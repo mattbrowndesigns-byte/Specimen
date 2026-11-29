@@ -6,6 +6,7 @@ import UtilityBar from "../../_ui/UtilityBar";
 import RelatedSection from "../../_ui/RelatedSection";
 import SaveActions from "../../_ui/SaveActions";
 import Favicon from "../../_ui/Favicon";
+import TitleField from "../../_ui/TitleField";
 import DiscoveredPages from "../../_ui/DiscoveredPages";
 import SiteStyle from "../../_ui/SiteStyle";
 import FeatureRotator from "../../_ui/FeatureRotator";
@@ -336,11 +337,10 @@ export default function SiteDetailPage({ params }) {
             fills={site.favicon_fills !== false}
             alt={site.name}
           />
-          <input
-            className="name-input"
+          <TitleField
             value={nameDraft}
-            onChange={(e) => setNameDraft(e.target.value)}
-            onBlur={() => nameDraft !== site.name && saveField("name", nameDraft)}
+            onChange={setNameDraft}
+            onCommit={() => nameDraft !== site.name && saveField("name", nameDraft)}
           />
           <div className="detail-actions">
             <SaveActions className="detail-save-actions" kind="site" id={site.id} name={site.name || site.domain} isFavorite={site.is_favorite} />

@@ -997,6 +997,27 @@ h1 {
     box-shadow: 0 24px 40px rgba(0, 0, 0, 0.25);
   }
 
+  /* The bell's panel hangs the same way. Pinned to the bell's right edge it
+     was 300px wide with the bell 150px in from the screen's edge, so it ran
+     off the left side and cut its own heading in half. */
+  .utility-bar .bell-wrap {
+    position: static;
+  }
+
+  .utility-bar .bell-pop {
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    width: auto;
+    min-width: 0;
+    max-height: calc(100dvh - 100% - 1px);
+    overflow-y: auto;
+    padding: 8px calc(var(--grid-margin) - 10px) 12px;
+    border-width: 0 0 1px;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.25);
+  }
+
   /* A finger, not a pointer: 44px rows, a size up in type. */
   .utility-bar .more-item.more-item {
     min-height: 44px;
@@ -3142,6 +3163,17 @@ h1 {
 
 .name-input:focus {
   border-bottom: 1px solid var(--text);
+}
+
+/* The name is a textarea so it can wrap (TitleField). Arial is what the
+   input it replaced rendered in, so the Original looks as it did. */
+textarea.name-input {
+  display: block;
+  font-family: Arial, sans-serif;
+  color: inherit;
+  line-height: 1.2;
+  resize: none;
+  overflow: hidden;
 }
 
 /* The read-only twin of `.name-input`, for the copy of this header a stranger
@@ -7126,9 +7158,12 @@ a.card {
   margin: 0;
 }
 
-/* Below this the two would collide, and the status is the one that matters. */
+/* Below this the two would collide, and the status is the one that matters.
+   The whole aside goes, link included: with the tip hidden, "All features"
+   was left on its own, and on a phone it hung out past the panel's edge. */
 @media (max-width: 900px) {
-  .capture-status-row .feature-rotator {
+  .capture-status-row .feature-rotator,
+  .capture-status-row .capture-status-aside {
     display: none;
   }
 }

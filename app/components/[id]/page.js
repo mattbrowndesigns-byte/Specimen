@@ -8,6 +8,8 @@ import UtilityBar from "../../_ui/UtilityBar";
 import RelatedSection from "../../_ui/RelatedSection";
 import SaveActions from "../../_ui/SaveActions";
 import Favicon from "../../_ui/Favicon";
+import TitleField from "../../_ui/TitleField";
+import { formatCaptureDate } from "@/lib/captures";
 import SiteFooter from "../../_ui/SiteFooter";
 import CopyForAI from "../../_ui/CopyForAI";
 import { BUILT_IN_GROUPS, tagRows } from "@/lib/tagGroups";
@@ -194,11 +196,10 @@ export default function ComponentDetailPage({ params }) {
             fills={component.favicon_fills !== false}
             alt={component.name || "Component"}
           />
-          <input
-            className="name-input"
+          <TitleField
             value={nameDraft}
-            onChange={(e) => setNameDraft(e.target.value)}
-            onBlur={() => nameDraft !== component.name && saveField("name", nameDraft)}
+            onChange={setNameDraft}
+            onCommit={() => nameDraft !== component.name && saveField("name", nameDraft)}
           />
           <div className="detail-actions">
             <SaveActions
@@ -221,7 +222,7 @@ export default function ComponentDetailPage({ params }) {
           </div>
         </div>
 
-        <p className="meta-line">{uploaded ? "Uploaded" : "Saved"} {new Date(component.created_at).toLocaleDateString()}</p>
+        <p className="meta-line">{uploaded ? "Uploaded" : "Saved"} {formatCaptureDate(component.created_at)}</p>
 
         {/* Crop on the left, the record's fields on the right. Cropping drops
             back to one column -- the crop tool needs the full width to draw a

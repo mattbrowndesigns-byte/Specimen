@@ -353,9 +353,11 @@
 
   /* No outline on an icon button, hovered or not. A border that appears on
      hover is a second shape arriving under the pointer. */
-  & .icon-btn.icon-btn:hover,
-  & .visit:hover {
-    border-color: transparent;
+  @media (hover: hover) {
+    & .icon-btn.icon-btn:hover,
+    & .visit:hover {
+      border-color: transparent;
+    }
   }
 
   & .visit {
@@ -374,9 +376,11 @@
     color: var(--text);
   }
 
-  & .hide-btn.hide-btn:hover:not(:disabled) {
-    border-color: transparent;
-    background: var(--chip-strong-bg);
+  @media (hover: hover) {
+    & .hide-btn.hide-btn:hover:not(:disabled) {
+      border-color: transparent;
+      background: var(--chip-strong-bg);
+    }
   }
 
   /* Chrome
@@ -518,8 +522,10 @@
     letter-spacing: -0.005em;
   }
 
-  & .tab-switcher button:hover:not(.active) {
-    color: var(--text);
+  @media (hover: hover) {
+    & .tab-switcher button:hover:not(.active) {
+      color: var(--text);
+    }
   }
 
   /* Four tabs with their icons come to 474px and pushed the whole page
@@ -594,8 +600,10 @@
     font-weight: 500;
   }
 
-  & .filters-btn:hover {
-    border-color: var(--border-strong);
+  @media (hover: hover) {
+    & .filters-btn:hover {
+      border-color: var(--border-strong);
+    }
   }
 
   & .chip-strip {
@@ -609,17 +617,21 @@
     letter-spacing: -0.005em;
   }
 
-  & .chip-filter:hover:not(.chip-selected):not(.chip-clear) {
-    background: var(--chip-strong-bg);
+  @media (hover: hover) {
+    & .chip-filter:hover:not(.chip-selected):not(.chip-clear) {
+      background: var(--chip-strong-bg);
+    }
   }
 
   /* A resource's tag chips. The original rule inverts them on hover -- dark
      fill, light text -- and the line above repaints only the fill, so in this
      design a hovered chip was dark text on a dark grey. Say both halves here,
      doubled to beat the original's (0,2,0). */
-  & .resource-tags .chip-filter.chip-filter:hover {
-    background: var(--chip-strong-bg);
-    color: var(--text);
+  @media (hover: hover) {
+    & .resource-tags .chip-filter.chip-filter:hover {
+      background: var(--chip-strong-bg);
+      color: var(--text);
+    }
   }
 
   /* A count is a plain number beside its label, not a second pill inside the
@@ -678,8 +690,10 @@
     font-weight: 500;
   }
 
-  & .view-switch button:hover:not(.active) {
-    background: none;
+  @media (hover: hover) {
+    & .view-switch button:hover:not(.active) {
+      background: none;
+    }
   }
 
   & .sort-btn {
@@ -703,16 +717,20 @@
     transition: border-color 0.2s var(--ease);
   }
 
-  & .card:hover {
-    border-color: var(--border-strong);
+  @media (hover: hover) {
+    & .card:hover {
+      border-color: var(--border-strong);
+    }
   }
 
   & .card .thumb img {
     transition: transform 0.6s var(--ease);
   }
 
-  & .card:hover .thumb img {
-    transform: scale(1.015);
+  @media (hover: hover) {
+    & .card:hover .thumb img {
+      transform: scale(1.015);
+    }
   }
 
   & .card-footer {
@@ -909,8 +927,10 @@
     font-weight: 500;
   }
 
-  & .modal-foot button:not(.danger-btn):hover:not(:disabled) {
-    background: var(--chip-strong-bg);
+  @media (hover: hover) {
+    & .modal-foot button:not(.danger-btn):hover:not(:disabled) {
+      background: var(--chip-strong-bg);
+    }
   }
 
   & .modal-foot .modal-apply {
@@ -956,8 +976,10 @@
     transition: background-color 0.12s var(--ease), color 0.12s var(--ease);
   }
 
-  & .modal-options label:hover {
-    background: color-mix(in srgb, var(--chip-strong-bg), var(--text) 8%);
+  @media (hover: hover) {
+    & .modal-options label:hover {
+      background: color-mix(in srgb, var(--chip-strong-bg), var(--text) 8%);
+    }
   }
 
   & .modal-options input {
@@ -1018,8 +1040,10 @@
     box-shadow: 0 0 0 2px var(--ring);
   }
 
-  & .field .combobox-field:hover:not(:focus-within) {
-    background: var(--chip-bg);
+  @media (hover: hover) {
+    & .field .combobox-field:hover:not(:focus-within) {
+      background: var(--chip-bg);
+    }
   }
 
   & .field .combobox-field input:not([type="checkbox"], [type="file"]),
@@ -1102,8 +1126,10 @@
     transition: background-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
   }
 
-  & .name-input:hover {
-    background: var(--surface-hover);
+  @media (hover: hover) {
+    & .name-input:hover {
+      background: var(--surface-hover);
+    }
   }
 
   & .name-input:focus {
@@ -1154,8 +1180,10 @@
     color: var(--text);
   }
 
-  & .detail-actions button:not(.icon-btn):not(.danger-btn):not(.copy-ai button):hover:not(:disabled) {
-    background: var(--chip-strong-bg);
+  @media (hover: hover) {
+    & .detail-actions button:not(.icon-btn):not(.danger-btn):not(.copy-ai button):hover:not(:disabled) {
+      background: var(--chip-strong-bg);
+    }
   }
 
   & .detail-actions .danger-btn.danger-btn {
@@ -1167,8 +1195,10 @@
     font-weight: 500;
   }
 
-  & .visit-btn:hover {
-    background: var(--invert-bg-hover);
+  @media (hover: hover) {
+    & .visit-btn:hover {
+      background: var(--invert-bg-hover);
+    }
   }
 
   /* The heart and bookmark as one grey capsule, the shape every button beside
@@ -1186,8 +1216,10 @@
     height: 36px;
   }
 
-  & .detail-save-actions.detail-save-actions .icon-btn.icon-btn:hover {
-    background: var(--chip-strong-bg);
+  @media (hover: hover) {
+    & .detail-save-actions.detail-save-actions .icon-btn.icon-btn:hover {
+      background: var(--chip-strong-bg);
+    }
   }
 
   /* A lone icon in a header row -- Share on a collection -- sits in the same
@@ -1200,8 +1232,10 @@
     color: var(--text);
   }
 
-  & .detail-actions > .icon-btn.icon-btn:hover {
-    background: var(--chip-strong-bg);
+  @media (hover: hover) {
+    & .detail-actions > .icon-btn.icon-btn:hover {
+      background: var(--chip-strong-bg);
+    }
   }
 
   & .queued-note,
@@ -1280,9 +1314,11 @@
     font-weight: 500;
   }
 
-  & .capture-timeline button:hover:not(.active) {
-    background: var(--chip-strong-bg);
-    color: var(--text);
+  @media (hover: hover) {
+    & .capture-timeline button:hover:not(.active) {
+      background: var(--chip-strong-bg);
+      color: var(--text);
+    }
   }
 
   & .capture-timeline button.active {
@@ -1355,8 +1391,10 @@
     font-weight: 500;
   }
 
-  & .capture-expand:hover {
-    background: var(--chip-strong-bg);
+  @media (hover: hover) {
+    & .capture-expand:hover {
+      background: var(--chip-strong-bg);
+    }
   }
 
   /* The side panel: one shaded panel that scrolls with the page, its sections
@@ -1415,10 +1453,12 @@
     transition: background-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
   }
 
-  & .detail-section textarea:hover:not(:focus),
-  & .lightbox-credit-form input:hover:not(:focus),
-  & .page-drop-credit input:hover:not(:focus) {
-    background: var(--chip-strong-bg);
+  @media (hover: hover) {
+    & .detail-section textarea:hover:not(:focus),
+    & .lightbox-credit-form input:hover:not(:focus),
+    & .page-drop-credit input:hover:not(:focus) {
+      background: var(--chip-strong-bg);
+    }
   }
 
   & .detail-section textarea:focus,
@@ -1449,8 +1489,10 @@
     background: var(--field-bg);
   }
 
-  & .detail-section button:not(.icon-btn):not(.link-btn):not(.palette-swatch):not(.combobox-option):not(.promote-btn):not(.combobox-chip > button):not(.primary):hover:not(:disabled) {
-    background: var(--chip-strong-bg);
+  @media (hover: hover) {
+    & .detail-section button:not(.icon-btn):not(.link-btn):not(.palette-swatch):not(.combobox-option):not(.promote-btn):not(.combobox-chip > button):not(.primary):hover:not(:disabled) {
+      background: var(--chip-strong-bg);
+    }
   }
 
   & .detail-section button:not(.icon-btn):not(.link-btn):not(.palette-swatch):not(.combobox-option):not(.promote-btn):not(.combobox-chip > button):active:not(:disabled) {
@@ -1462,8 +1504,10 @@
     color: var(--invert-text);
   }
 
-  & .detail-section .section-head-actions button.primary:hover:not(:disabled) {
-    opacity: 0.88;
+  @media (hover: hover) {
+    & .detail-section .section-head-actions button.primary:hover:not(:disabled) {
+      opacity: 0.88;
+    }
   }
 
   & .facet-row {
@@ -1496,8 +1540,10 @@
     transition: background-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
   }
 
-  & .combobox-field:hover:not(:focus-within) {
-    background: var(--chip-strong-bg);
+  @media (hover: hover) {
+    & .combobox-field:hover:not(:focus-within) {
+      background: var(--chip-strong-bg);
+    }
   }
 
   & .combobox-field:focus-within {
@@ -1544,9 +1590,11 @@
     transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
   }
 
-  & .combobox-chip > button:hover {
-    background: var(--danger-bg-hover);
-    color: var(--danger);
+  @media (hover: hover) {
+    & .combobox-chip > button:hover {
+      background: var(--danger-bg-hover);
+      color: var(--danger);
+    }
   }
 
   & .combobox-dropdown {
@@ -1629,8 +1677,10 @@
     font-weight: 500;
   }
 
-  & .tag-actions button:not(.danger-btn):hover:not(:disabled) {
-    background: var(--chip-strong-bg);
+  @media (hover: hover) {
+    & .tag-actions button:not(.danger-btn):hover:not(:disabled) {
+      background: var(--chip-strong-bg);
+    }
   }
 
   & .tag-actions button.primary:not(.danger-btn) {
@@ -1638,13 +1688,20 @@
     color: var(--invert-text);
   }
 
-  & .tag-actions button.primary:not(.danger-btn):hover:not(:disabled) {
-    background: var(--invert-bg-hover);
+  @media (hover: hover) {
+    & .tag-actions button.primary:not(.danger-btn):hover:not(:disabled) {
+      background: var(--invert-bg-hover);
+    }
   }
 
-  & .tag-bar .tag-actions .link-btn.link-btn:not(.danger-btn),
-  & .tag-bar .tag-actions .link-btn.link-btn:not(.danger-btn):hover:not(:disabled) {
+  & .tag-bar .tag-actions .link-btn.link-btn:not(.danger-btn) {
     background: none;
+  }
+
+  @media (hover: hover) {
+    & .tag-bar .tag-actions .link-btn.link-btn:not(.danger-btn):hover:not(:disabled) {
+      background: none;
+    }
   }
 
   & .tag-rail {
@@ -1667,16 +1724,20 @@
     background: none;
   }
 
-  & .tag-rail-new:hover {
-    background: var(--chip-strong-bg);
+  @media (hover: hover) {
+    & .tag-rail-new:hover {
+      background: var(--chip-strong-bg);
+    }
   }
 
   & .tag-panel-title .tag-actions button:not(.danger-btn) {
     background: var(--chip-strong-bg);
   }
 
-  & .tag-panel-title .tag-actions button:not(.danger-btn):hover:not(:disabled) {
-    background: var(--border-strong);
+  @media (hover: hover) {
+    & .tag-panel-title .tag-actions button:not(.danger-btn):hover:not(:disabled) {
+      background: var(--border-strong);
+    }
   }
 
   & .tag-panel-head h2 {
@@ -1709,8 +1770,10 @@
     background: var(--chip-strong-bg);
   }
 
-  & .tag-limit-list button:hover:not(:disabled) {
-    background: var(--border-strong);
+  @media (hover: hover) {
+    & .tag-limit-list button:hover:not(:disabled) {
+      background: var(--border-strong);
+    }
   }
 
   @media (max-width: 760px) {
@@ -1829,8 +1892,10 @@
       animation: none;
     }
 
-    & .card:hover .thumb img {
-      transform: none;
+    @media (hover: hover) {
+      & .card:hover .thumb img {
+        transform: none;
+      }
     }
   }
 
@@ -1858,13 +1923,17 @@
      original's half second, because four colours in 0.5s is a flicker. The
      dot still hops as the warm end reaches it. */
   @media (prefers-reduced-motion: no-preference) {
-    & .wordmark-link.wordmark-link:hover .wordmark-letter {
-      animation: refined-wordmark 0.9s ease-out;
-      animation-delay: calc(var(--step) * 70ms);
+    @media (hover: hover) {
+      & .wordmark-link.wordmark-link:hover .wordmark-letter {
+        animation: refined-wordmark 0.9s ease-out;
+        animation-delay: calc(var(--step) * 70ms);
+      }
     }
 
-    & .wordmark-link.wordmark-link:hover .wordmark-i-dot {
-      animation-delay: calc(var(--step) * 70ms + 260ms);
+    @media (hover: hover) {
+      & .wordmark-link.wordmark-link:hover .wordmark-i-dot {
+        animation-delay: calc(var(--step) * 70ms + 260ms);
+      }
     }
   }
 }
@@ -1961,8 +2030,10 @@
     cursor: pointer;
   }
 
-  & .visual-pending-row.crop-queue-open:hover {
-    background: var(--surface-hover);
+  @media (hover: hover) {
+    & .visual-pending-row.crop-queue-open:hover {
+      background: var(--surface-hover);
+    }
   }
 
   & .crop-queue-failed {
@@ -1971,8 +2042,10 @@
     margin-right: 0;
   }
 
-  & .crop-queue-failed:hover {
-    background: transparent;
+  @media (hover: hover) {
+    & .crop-queue-failed:hover {
+      background: transparent;
+    }
   }
 
   & .crop-queue-action {
@@ -2050,8 +2123,10 @@
     font-weight: 500;
     cursor: pointer;
 
-    &:hover:not(:disabled) {
-      background: var(--surface-hover);
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        background: var(--surface-hover);
+      }
     }
 
     &:disabled {
@@ -2110,8 +2185,10 @@
     transition: transform 0.6s var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1));
   }
 
-  & .visual-card:hover video {
-    transform: scale(1.015);
+  @media (hover: hover) {
+    & .visual-card:hover video {
+      transform: scale(1.015);
+    }
   }
 
   & .pick-tile video {
@@ -2165,14 +2242,22 @@
     opacity: 0.45;
   }
 
-  & .pick-tile:not(.pick-tile-selected):hover video {
-    opacity: 0.8;
+  @media (hover: hover) {
+    & .pick-tile:not(.pick-tile-selected):hover video {
+      opacity: 0.8;
+    }
   }
 
-  & .pick-tile.pick-tile-saved video,
-  & .pick-tile.pick-tile-saved:hover video {
+  & .pick-tile.pick-tile-saved video {
     opacity: 0.3;
     filter: grayscale(1);
+  }
+
+  @media (hover: hover) {
+    & .pick-tile.pick-tile-saved:hover video {
+      opacity: 0.3;
+      filter: grayscale(1);
+    }
   }
 
   /* In the picker the top left is the tick's. */
@@ -2293,8 +2378,10 @@
       color: var(--text-faint);
     }
 
-    &:hover:not(:disabled) {
-      border-color: var(--border-strong-hover);
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        border-color: var(--border-strong-hover);
+      }
     }
 
     &:focus {
@@ -2366,8 +2453,10 @@
       text-wrap: balance;
     }
 
-    &:hover:not(:disabled) {
-      border-color: var(--text-muted);
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        border-color: var(--text-muted);
+      }
     }
 
     &:focus-visible {
@@ -2431,8 +2520,10 @@
     transition: background-color 0.18s var(--ease), transform 0.18s var(--ease);
   }
 
-  & .crop-actions button:hover:not(:disabled) {
-    background: var(--border-strong);
+  @media (hover: hover) {
+    & .crop-actions button:hover:not(:disabled) {
+      background: var(--border-strong);
+    }
   }
 
   & .crop-actions button:active:not(:disabled) {
@@ -2445,9 +2536,11 @@
     font-weight: 500;
   }
 
-  & .crop-actions button.crop-save:hover:not(:disabled) {
-    background: var(--invert-bg-hover);
-    color: var(--invert-text);
+  @media (hover: hover) {
+    & .crop-actions button.crop-save:hover:not(:disabled) {
+      background: var(--invert-bg-hover);
+      color: var(--invert-text);
+    }
   }
 
   & .saved-head .saved-all {
@@ -2463,10 +2556,12 @@
 
   /* A container's own hover must never take the red off the one thing in it
      that can't be undone, whatever its selector weighs. */
-  & .danger-btn.danger-btn.danger-btn.danger-btn:hover:not(:disabled) {
-    border-color: var(--danger-border);
-    background: var(--danger-bg-hover);
-    color: var(--danger);
+  @media (hover: hover) {
+    & .danger-btn.danger-btn.danger-btn.danger-btn:hover:not(:disabled) {
+      border-color: var(--danger-border);
+      background: var(--danger-bg-hover);
+      color: var(--danger);
+    }
   }
 
   & .tag-actions button:disabled {
@@ -2484,37 +2579,53 @@
     font-weight: 500;
   }
 
-  & .review-row > button:not(.icon-btn):not(.danger-btn):hover:not(:disabled) {
-    background: var(--chip-strong-bg);
+  @media (hover: hover) {
+    & .review-row > button:not(.icon-btn):not(.danger-btn):hover:not(:disabled) {
+      background: var(--chip-strong-bg);
+    }
   }
 
-  & .save-form button:hover:not(:disabled) {
-    background: var(--invert-bg-hover);
+  @media (hover: hover) {
+    & .save-form button:hover:not(:disabled) {
+      background: var(--invert-bg-hover);
+    }
   }
 
-  & .resource-modal-link:hover {
-    color: var(--text);
+  @media (hover: hover) {
+    & .resource-modal-link:hover {
+      color: var(--text);
+    }
   }
 
-  & .modal-foot .modal-apply:hover:not(:disabled) {
-    background: var(--accent-solid-hover) !important;
-    border-color: var(--accent-solid-hover) !important;
+  @media (hover: hover) {
+    & .modal-foot .modal-apply:hover:not(:disabled) {
+      background: var(--accent-solid-hover) !important;
+      border-color: var(--accent-solid-hover) !important;
+    }
   }
 
-  & .auth-switch button:hover:not(.active) {
-    color: var(--text);
+  @media (hover: hover) {
+    & .auth-switch button:hover:not(.active) {
+      color: var(--text);
+    }
   }
 
-  & .faq-q:hover .faq-chevron {
-    background: var(--surface-hover);
+  @media (hover: hover) {
+    & .faq-q:hover .faq-chevron {
+      background: var(--surface-hover);
+    }
   }
 
-  & .lightbox-thumb:not(.current):hover {
-    border-color: var(--border-strong-hover);
+  @media (hover: hover) {
+    & .lightbox-thumb:not(.current):hover {
+      border-color: var(--border-strong-hover);
+    }
   }
 
-  & .pick-tile-selected:hover .pick-check {
-    transform: scale(1.08);
+  @media (hover: hover) {
+    & .pick-tile-selected:hover .pick-check {
+      transform: scale(1.08);
+    }
   }
 }
 
@@ -2553,29 +2664,44 @@
     }
   }
 
-  & .add-btn:hover:disabled {
-    background: var(--accent-solid);
+  @media (hover: hover) {
+    & .add-btn:hover:disabled {
+      background: var(--accent-solid);
+    }
   }
 
-  & :is(.filters-btn, .sort-btn, .load-more):disabled,
-  & :is(.filters-btn, .sort-btn, .load-more):hover:disabled {
+  & :is(.filters-btn, .sort-btn, .load-more):disabled {
     border-color: var(--border);
     background: var(--surface);
     color: var(--text);
   }
 
-  & .tag-rail .tag-rail-new:hover:disabled,
-  & .tag-rail-new:hover:disabled {
-    background: none;
+  @media (hover: hover) {
+    & :is(.filters-btn, .sort-btn, .load-more):hover:disabled {
+      border-color: var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
   }
 
-  & .link-btn.link-btn:hover:disabled {
-    color: var(--text-muted);
+  @media (hover: hover) {
+    & .tag-rail .tag-rail-new:hover:disabled,
+    & .tag-rail-new:hover:disabled {
+      background: none;
+    }
   }
 
-  & .icon-btn.icon-btn:hover:disabled {
-    background: transparent;
-    color: var(--text-muted);
+  @media (hover: hover) {
+    & .link-btn.link-btn:hover:disabled {
+      color: var(--text-muted);
+    }
+  }
+
+  @media (hover: hover) {
+    & .icon-btn.icon-btn:hover:disabled {
+      background: transparent;
+      color: var(--text-muted);
+    }
   }
 
   & .icon-btn.icon-btn:active:disabled {
@@ -2584,14 +2710,18 @@
 
   /* Text fields. The edge answers the pointer rather than the fill: a filled
      field that gets darker under it reads as a button. */
-  & :is(.field, .save-form) :is(input:not([type="checkbox"], [type="file"]), textarea, select):hover:not(:focus, :disabled),
-  & .field .combobox-field:hover:not(:focus-within),
-  & .tag-add-input:hover:not(:focus) {
-    border-color: var(--border-strong-hover);
+  @media (hover: hover) {
+    & :is(.field, .save-form) :is(input:not([type="checkbox"], [type="file"]), textarea, select):hover:not(:focus, :disabled),
+    & .field .combobox-field:hover:not(:focus-within),
+    & .tag-add-input:hover:not(:focus) {
+      border-color: var(--border-strong-hover);
+    }
   }
 
-  & .field .combobox-field input:hover:not(:focus, :disabled) {
-    border: none;
+  @media (hover: hover) {
+    & .field .combobox-field input:hover:not(:focus, :disabled) {
+      border: none;
+    }
   }
 
   & :is(.field, .save-form) select:focus-visible {
@@ -2625,16 +2755,20 @@
   }
 
   /* Ticks answer the pointer on their edge, and so does the line they label. */
-  & .select-box:hover:not(:disabled, :checked, :indeterminate),
-  & label:hover > .select-box:not(:disabled, :checked, :indeterminate) {
-    border-color: var(--text-muted);
+  @media (hover: hover) {
+    & .select-box:hover:not(:disabled, :checked, :indeterminate),
+    & label:hover > .select-box:not(:disabled, :checked, :indeterminate) {
+      border-color: var(--text-muted);
+    }
   }
 
   /* An open folder closes when it's pressed, so it answers the pointer. A held
      tab doesn't: pressing it does nothing, and it shouldn't look as if it would. */
-  & .folder.folder-on:hover {
-    border-color: var(--invert-bg-hover);
-    background: var(--invert-bg-hover);
+  @media (hover: hover) {
+    & .folder.folder-on:hover {
+      border-color: var(--invert-bg-hover);
+      background: var(--invert-bg-hover);
+    }
   }
 }
 
@@ -2758,8 +2892,10 @@
     font-weight: 500;
   }
 
-  & .add-pop-actions button:hover:not(:disabled) {
-    background: var(--chip-strong-bg);
+  @media (hover: hover) {
+    & .add-pop-actions button:hover:not(:disabled) {
+      background: var(--chip-strong-bg);
+    }
   }
 
   & .add-pop-actions button.primary {
@@ -2768,9 +2904,11 @@
     color: var(--accent-solid-text);
   }
 
-  & .add-pop-actions button.primary:hover:not(:disabled) {
-    border-color: var(--accent-solid-hover);
-    background: var(--accent-solid-hover);
+  @media (hover: hover) {
+    & .add-pop-actions button.primary:hover:not(:disabled) {
+      border-color: var(--accent-solid-hover);
+      background: var(--accent-solid-hover);
+    }
   }
 
   /* The one thing to press on its page is told by its fill, not its weight:
@@ -2787,8 +2925,10 @@
     font-weight: 500;
   }
 
-  & .pick-cancel:hover {
-    background: var(--chip-strong-bg);
+  @media (hover: hover) {
+    & .pick-cancel:hover {
+      background: var(--chip-strong-bg);
+    }
   }
 
   & :is(.connect-copy.connect-copy, .connect-revoke.connect-revoke) {
@@ -2799,8 +2939,10 @@
     font-weight: 500;
   }
 
-  & :is(.connect-copy.connect-copy, .connect-revoke.connect-revoke):hover {
-    background: var(--chip-strong-bg);
+  @media (hover: hover) {
+    & :is(.connect-copy.connect-copy, .connect-revoke.connect-revoke):hover {
+      background: var(--chip-strong-bg);
+    }
   }
 
   /* A small button in a panel's head is the same size as one in a panel. */

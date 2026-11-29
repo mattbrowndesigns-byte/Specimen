@@ -469,8 +469,10 @@ h1 {
   text-decoration: none;
 }
 
-.name:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .name:hover {
+    text-decoration: underline;
+  }
 }
 
 /* The same box as `.icon-btn`, because it sits in the same row as two of them
@@ -493,10 +495,12 @@ h1 {
   transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
 }
 
-.visit:hover {
-  background: var(--surface-hover);
-  border-color: var(--border);
-  color: var(--text);
+@media (hover: hover) {
+  .visit:hover {
+    background: var(--surface-hover);
+    border-color: var(--border);
+    color: var(--text);
+  }
 }
 
 .card-tags {
@@ -663,8 +667,10 @@ h1 {
   color: var(--invert-text);
 }
 
-.tour-next:hover {
-  background: var(--invert-bg-hover);
+@media (hover: hover) {
+  .tour-next:hover {
+    background: var(--invert-bg-hover);
+  }
 }
 
 .tour-back {
@@ -673,8 +679,10 @@ h1 {
   color: var(--text);
 }
 
-.tour-back:hover {
-  background: var(--chip-bg);
+@media (hover: hover) {
+  .tour-back:hover {
+    background: var(--chip-bg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -836,15 +844,22 @@ h1 {
   transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
 }
 
-.icon-btn.icon-btn:hover {
-  background: var(--surface-hover);
-  border-color: var(--border);
-  color: var(--text);
+@media (hover: hover) {
+  .icon-btn.icon-btn:hover {
+    background: var(--surface-hover);
+    border-color: var(--border);
+    color: var(--text);
+  }
 }
 
-.icon-btn-on.icon-btn-on,
-.icon-btn-on.icon-btn-on:hover {
+.icon-btn-on.icon-btn-on {
   color: var(--accent);
+}
+
+@media (hover: hover) {
+  .icon-btn-on.icon-btn-on:hover {
+    color: var(--accent);
+  }
 }
 
 /* Selector carries the type too, or `.utility-bar a` below wins on
@@ -873,9 +888,11 @@ h1 {
 /* Keyed off the link, not off the utility bar. The shared page has the same
    wordmark in a different band, and scoping the animation to one ancestor is
    why the one page strangers see was the one page where the mark sat dead. */
-.wordmark-link.wordmark-link:hover .wordmark-letter {
-  animation: wordmark-warm 0.5s ease-out;
-  animation-delay: calc(var(--step) * 55ms);
+@media (hover: hover) {
+  .wordmark-link.wordmark-link:hover .wordmark-letter {
+    animation: wordmark-warm 0.5s ease-out;
+    animation-delay: calc(var(--step) * 55ms);
+  }
 }
 
 @keyframes wordmark-warm {
@@ -913,9 +930,11 @@ h1 {
 
 /* A beat behind its letter's colour, so the dot lifts as the warmth arrives
    rather than before it. */
-.wordmark-link.wordmark-link:hover .wordmark-i-dot {
-  animation: wordmark-hop 0.42s ease-out;
-  animation-delay: calc(var(--step) * 55ms + 40ms);
+@media (hover: hover) {
+  .wordmark-link.wordmark-link:hover .wordmark-i-dot {
+    animation: wordmark-hop 0.42s ease-out;
+    animation-delay: calc(var(--step) * 55ms + 40ms);
+  }
 }
 
 @keyframes wordmark-hop {
@@ -931,13 +950,17 @@ h1 {
 /* The sweep and the hop are the whole effect, so with motion off neither runs
    and the hover is a plain colour change. */
 @media (prefers-reduced-motion: reduce) {
-  .wordmark-link.wordmark-link:hover .wordmark-letter,
-  .wordmark-link.wordmark-link:hover .wordmark-i-dot {
-    animation: none;
+  @media (hover: hover) {
+    .wordmark-link.wordmark-link:hover .wordmark-letter,
+    .wordmark-link.wordmark-link:hover .wordmark-i-dot {
+      animation: none;
+    }
   }
 
-  .wordmark-link.wordmark-link:hover .wordmark {
-    color: var(--text-muted);
+  @media (hover: hover) {
+    .wordmark-link.wordmark-link:hover .wordmark {
+      color: var(--text-muted);
+    }
   }
 }
 
@@ -947,8 +970,10 @@ h1 {
   font-size: var(--type-control);
 }
 
-.utility-bar a:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .utility-bar a:hover {
+    color: var(--text);
+  }
 }
 
 .utility-bar a,
@@ -1117,8 +1142,10 @@ h1 {
   font-size: var(--type-control);
 }
 
-.top-nav a:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .top-nav a:hover {
+    color: var(--text);
+  }
 }
 
 .tag-section {
@@ -1273,8 +1300,10 @@ h1 {
   cursor: pointer;
 }
 
-.tag-rail-head:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .tag-rail-head:hover {
+    color: var(--text);
+  }
 }
 
 .tag-rail-chevron {
@@ -1344,8 +1373,10 @@ h1 {
   color: var(--text-faint);
 }
 
-.tag-rail-item:hover {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .tag-rail-item:hover {
+    background: var(--surface-hover);
+  }
 }
 
 .tag-rail-item.active {
@@ -1384,8 +1415,10 @@ h1 {
   cursor: pointer;
 }
 
-.tag-rail-new:hover {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .tag-rail-new:hover {
+    background: var(--surface-hover);
+  }
 }
 
 .tag-panel-head {
@@ -1487,8 +1520,10 @@ h1 {
   transition: background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
 }
 
-.tag-tile:hover {
-  border-color: var(--border-strong-hover);
+@media (hover: hover) {
+  .tag-tile:hover {
+    border-color: var(--border-strong-hover);
+  }
 }
 
 /* In the tile's own padding, so nothing moves when it arrives. */
@@ -1560,8 +1595,10 @@ h1 {
   cursor: pointer;
 }
 
-.tag-tile-add:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .tag-tile-add:hover {
+    color: var(--text);
+  }
 }
 
 .tag-add-input:focus {
@@ -1678,8 +1715,10 @@ h1 {
   color: var(--invert-text);
 }
 
-.tag-actions button.primary:hover {
-  background: var(--invert-bg-hover);
+@media (hover: hover) {
+  .tag-actions button.primary:hover {
+    background: var(--invert-bg-hover);
+  }
 }
 
 .tag-actions button:has(svg) {
@@ -1761,8 +1800,10 @@ h1 {
   cursor: pointer;
 }
 
-.pill-add:hover {
-  background: var(--border-strong);
+@media (hover: hover) {
+  .pill-add:hover {
+    background: var(--border-strong);
+  }
 }
 
 .tag-fill-choice {
@@ -1810,8 +1851,10 @@ h1 {
   cursor: pointer;
 }
 
-.tag-limit-list button:hover:not(:disabled) {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .tag-limit-list button:hover:not(:disabled) {
+    background: var(--surface-hover);
+  }
 }
 
 /* The rail lies down into a strip, with its headings gone: five words across a
@@ -1957,8 +2000,10 @@ h1 {
   cursor: pointer;
 }
 
-.tag-actions button:hover {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .tag-actions button:hover {
+    background: var(--surface-hover);
+  }
 }
 
 .empty-small {
@@ -2011,9 +2056,11 @@ h1 {
    which is the floor WCAG puts under a focus indicator. Anything lighter looks
    better in a screenshot and stops being an indicator. Hover has no such
    floor, so it sits at 0.22 and is genuinely faint. */
-.search-input:hover {
-  background: var(--surface);
-  box-shadow: 0 0 0 1px rgba(var(--brand-ink-rgb), 0.22);
+@media (hover: hover) {
+  .search-input:hover {
+    background: var(--surface);
+    box-shadow: 0 0 0 1px rgba(var(--brand-ink-rgb), 0.22);
+  }
 }
 
 .search-input:focus {
@@ -2076,8 +2123,10 @@ h1 {
   cursor: pointer;
 }
 
-.search-go:hover {
-  opacity: 0.88;
+@media (hover: hover) {
+  .search-go:hover {
+    opacity: 0.88;
+  }
 }
 
 /* Ours, because WebKit draws its native one underneath the circle. It exists
@@ -2101,9 +2150,11 @@ h1 {
   cursor: pointer;
 }
 
-.search-clear:hover {
-  background: var(--chip-bg);
-  color: var(--text);
+@media (hover: hover) {
+  .search-clear:hover {
+    background: var(--chip-bg);
+    color: var(--text);
+  }
 }
 
 /* The suggestion panel
@@ -2192,9 +2243,11 @@ h1 {
   cursor: pointer;
 }
 
-.search-forget:hover {
-  background: var(--chip-bg);
-  color: var(--danger);
+@media (hover: hover) {
+  .search-forget:hover {
+    background: var(--chip-bg);
+    color: var(--danger);
+  }
 }
 
 /* Dashboard toolbar: search leads, actions on the right */
@@ -2237,8 +2290,10 @@ h1 {
   cursor: pointer;
 }
 
-.filters-btn:hover {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .filters-btn:hover {
+    background: var(--surface-hover);
+  }
 }
 
 /* Add menu, anchored in the header */
@@ -2262,8 +2317,10 @@ h1 {
   transition: background 0.12s ease;
 }
 
-.add-btn:hover {
-  background: var(--accent-solid-hover);
+@media (hover: hover) {
+  .add-btn:hover {
+    background: var(--accent-solid-hover);
+  }
 }
 
 .add-pop {
@@ -2294,8 +2351,10 @@ h1 {
   transition: background 0.12s ease;
 }
 
-.add-option:hover {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .add-option:hover {
+    background: var(--surface-hover);
+  }
 }
 
 /* The same rounded tile the features page uses for its icons. A bare glyph
@@ -2315,8 +2374,10 @@ h1 {
   color: var(--accent);
 }
 
-.add-option:hover .add-option-icon {
-  background: var(--surface-sunken);
+@media (hover: hover) {
+  .add-option:hover .add-option-icon {
+    background: var(--surface-sunken);
+  }
 }
 
 .add-option strong {
@@ -2437,8 +2498,10 @@ h1 {
   transition: background 0.12s ease;
 }
 
-.add-pop-actions button:hover {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .add-pop-actions button:hover {
+    background: var(--surface-hover);
+  }
 }
 
 .add-pop-actions .primary {
@@ -2447,8 +2510,10 @@ h1 {
   border-color: var(--accent-solid);
 }
 
-.add-pop-actions .primary:hover {
-  background: var(--accent-hover);
+@media (hover: hover) {
+  .add-pop-actions .primary:hover {
+    background: var(--accent-hover);
+  }
 }
 
 /* The demo's Add (app/_ui/DemoAdd.js), whose address is fixed. */
@@ -2580,10 +2645,12 @@ h1 {
   transition: background 0.12s ease, border-color 0.12s ease;
 }
 
-.search-elsewhere-go:hover {
-  border-color: var(--text);
-  background: var(--surface-hover);
-  color: var(--text);
+@media (hover: hover) {
+  .search-elsewhere-go:hover {
+    border-color: var(--text);
+    background: var(--surface-hover);
+    color: var(--text);
+  }
 }
 
 .search-elsewhere-go strong {
@@ -2599,8 +2666,10 @@ h1 {
   color: var(--text-faint);
 }
 
-.search-elsewhere-go:hover svg {
-  color: var(--text);
+@media (hover: hover) {
+  .search-elsewhere-go:hover svg {
+    color: var(--text);
+  }
 }
 
 /* Results bar + view switch */
@@ -2638,12 +2707,16 @@ h1 {
   color: var(--text-faint);
 }
 
-.result-query:hover {
-  background: var(--chip-strong-bg);
+@media (hover: hover) {
+  .result-query:hover {
+    background: var(--chip-strong-bg);
+  }
 }
 
-.result-query:hover svg {
-  color: var(--text);
+@media (hover: hover) {
+  .result-query:hover svg {
+    color: var(--text);
+  }
 }
 
 .results-bar {
@@ -2680,9 +2753,11 @@ h1 {
   transition: background 0.12s ease, color 0.12s ease;
 }
 
-.view-switch button:hover:not(.active) {
-  background: rgba(var(--surface-rgb), 0.6);
-  color: var(--text);
+@media (hover: hover) {
+  .view-switch button:hover:not(.active) {
+    background: rgba(var(--surface-rgb), 0.6);
+    color: var(--text);
+  }
 }
 
 .view-switch button.active {
@@ -2772,8 +2847,10 @@ h1 {
   text-decoration: none;
 }
 
-.row-name:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .row-name:hover {
+    text-decoration: underline;
+  }
 }
 
 .row-domain {
@@ -2932,8 +3009,10 @@ h1 {
   cursor: pointer;
 }
 
-.modal-options label:hover {
-  background: var(--bg);
+@media (hover: hover) {
+  .modal-options label:hover {
+    background: var(--bg);
+  }
 }
 
 .modal-count {
@@ -3082,9 +3161,11 @@ h1 {
   transition: background 0.12s ease, border-color 0.12s ease;
 }
 
-.hide-btn.hide-btn:hover:not(:disabled) {
-  background: var(--surface-hover);
-  border-color: var(--border-strong-hover);
+@media (hover: hover) {
+  .hide-btn.hide-btn:hover:not(:disabled) {
+    background: var(--surface-hover);
+    border-color: var(--border-strong-hover);
+  }
 }
 
 /* Doubled for the same reason as .icon-btn: `.detail-section button` and
@@ -3129,9 +3210,11 @@ h1 {
   text-decoration: none;
 }
 
-.danger-btn.danger-btn:hover {
-  background: var(--danger-bg-hover);
-  border-color: var(--danger);
+@media (hover: hover) {
+  .danger-btn.danger-btn:hover {
+    background: var(--danger-bg-hover);
+    border-color: var(--danger);
+  }
 }
 
 /* Below this the sidebar would be too narrow for the tag comboboxes, so the
@@ -3203,8 +3286,10 @@ textarea.name-input {
   text-decoration: none;
 }
 
-.shared-back:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .shared-back:hover {
+    color: var(--text);
+  }
 }
 
 /* align-items, or the anchor stretches to the height of the bordered buttons
@@ -3610,8 +3695,10 @@ textarea.name-input {
   cursor: pointer;
 }
 
-.capture-expand:hover {
-  background: var(--bg);
+@media (hover: hover) {
+  .capture-expand:hover {
+    background: var(--bg);
+  }
 }
 
 .detail-capture img {
@@ -3795,8 +3882,10 @@ textarea.name-input {
   color: var(--text);
 }
 
-.combobox-option:hover {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .combobox-option:hover {
+    background: var(--surface-hover);
+  }
 }
 
 .combobox-count {
@@ -3848,8 +3937,10 @@ textarea.name-input {
   white-space: nowrap;
 }
 
-.page-list a:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .page-list a:hover {
+    text-decoration: underline;
+  }
 }
 
 .promote-btn {
@@ -3930,8 +4021,10 @@ textarea.name-input {
   text-decoration: none;
 }
 
-.review-info a:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .review-info a:hover {
+    text-decoration: underline;
+  }
 }
 
 .review-summary {
@@ -4234,9 +4327,11 @@ a.card {
   border-color: var(--invert-bg);
 }
 
-.crop-actions .crop-save:hover:not(:disabled) {
-  background: var(--invert-bg-hover);
-  border-color: var(--invert-bg-hover);
+@media (hover: hover) {
+  .crop-actions .crop-save:hover:not(:disabled) {
+    background: var(--invert-bg-hover);
+    border-color: var(--invert-bg-hover);
+  }
 }
 
 .crop-actions button:disabled {
@@ -4251,18 +4346,22 @@ a.card {
   transition: border-color 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease;
 }
 
-.card:hover {
-  border-color: var(--border-strong-hover);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--border-strong-hover);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+  }
 }
 
 .thumb img {
   transition: opacity 0.12s ease;
 }
 
-.card:hover .thumb img {
-  opacity: 0.92;
+@media (hover: hover) {
+  .card:hover .thumb img {
+    opacity: 0.92;
+  }
 }
 
 /* Component crops vary wildly in aspect ratio, so they use the same 16:9 box
@@ -4277,9 +4376,11 @@ a.card {
   transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
 }
 
-.chip-filter:hover:not(.chip-selected) {
-  background: var(--chip-strong-bg);
-  color: var(--text);
+@media (hover: hover) {
+  .chip-filter:hover:not(.chip-selected) {
+    background: var(--chip-strong-bg);
+    color: var(--text);
+  }
 }
 
 /* Clear gave up the pill, so it must give up the pill's hover too -- a fill
@@ -4287,21 +4388,27 @@ a.card {
    for. It goes from grey ink to near-black instead, which is what an
    underlined word does. This lives beside the rule it is an exception to
    because it ties with it on specificity and would otherwise lose on order. */
-.chip-clear.chip-clear:hover {
-  background: none;
-  color: var(--text);
+@media (hover: hover) {
+  .chip-clear.chip-clear:hover {
+    background: none;
+    color: var(--text);
+  }
 }
 
-.chip-selected:hover {
-  background: var(--invert-bg-hover);
+@media (hover: hover) {
+  .chip-selected:hover {
+    background: var(--invert-bg-hover);
+  }
 }
 
 .chip-more {
   transition: background 0.12s ease;
 }
 
-.chip-more:hover {
-  background: var(--border-strong);
+@media (hover: hover) {
+  .chip-more:hover {
+    background: var(--border-strong);
+  }
 }
 
 .tab-switcher button {
@@ -4311,8 +4418,10 @@ a.card {
 /* Hover darkens the label and leaves the fill alone. A hover fill one shade off
    the active one is two states wearing the same clothes -- the filled pill has
    to mean "you are here" and nothing else. */
-.tab-switcher button:hover:not(.active) {
-  color: var(--text);
+@media (hover: hover) {
+  .tab-switcher button:hover:not(.active) {
+    color: var(--text);
+  }
 }
 
 .row-item,
@@ -4320,13 +4429,17 @@ a.card {
   transition: background 0.12s ease, border-color 0.12s ease;
 }
 
-.row-item:hover {
-  border-color: var(--border-strong-hover);
-  background: var(--surface-soft);
+@media (hover: hover) {
+  .row-item:hover {
+    border-color: var(--border-strong-hover);
+    background: var(--surface-soft);
+  }
 }
 
-.headline-item:hover {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .headline-item:hover {
+    background: var(--surface-hover);
+  }
 }
 
 .tag-actions button,
@@ -4338,43 +4451,55 @@ a.card {
   transition: background 0.12s ease, border-color 0.12s ease;
 }
 
-.detail-actions button:hover:not(:disabled),
-.detail-section button:hover:not(:disabled),
-.crop-actions button:not(.crop-save):hover:not(:disabled),
-.modal-foot button:hover:not(:disabled) {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .detail-actions button:hover:not(:disabled),
+  .detail-section button:hover:not(:disabled),
+  .crop-actions button:not(.crop-save):hover:not(:disabled),
+  .modal-foot button:hover:not(:disabled) {
+    background: var(--surface-hover);
+  }
 }
 
-.visit-btn:hover {
-  background: var(--invert-bg-hover);
+@media (hover: hover) {
+  .visit-btn:hover {
+    background: var(--invert-bg-hover);
+  }
 }
 
 .capture-timeline button {
   transition: background 0.12s ease, border-color 0.12s ease;
 }
 
-.capture-timeline button:hover:not(.active) {
-  background: var(--surface-hover);
-  border-color: var(--border-strong-hover);
+@media (hover: hover) {
+  .capture-timeline button:hover:not(.active) {
+    background: var(--surface-hover);
+    border-color: var(--border-strong-hover);
+  }
 }
 
 .viewport-toggle button {
   transition: background 0.12s ease, border-color 0.12s ease;
 }
 
-.viewport-toggle button:hover:not(.active) {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .viewport-toggle button:hover:not(.active) {
+    background: var(--surface-hover);
+  }
 }
 
-.combobox-chip button:hover,
-.chip-remove:hover {
-  color: var(--danger);
+@media (hover: hover) {
+  .combobox-chip button:hover,
+  .chip-remove:hover {
+    color: var(--danger);
+  }
 }
 
-.page-list a:hover,
-.meta-line a:hover,
-.capture-meta a:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .page-list a:hover,
+  .meta-line a:hover,
+  .capture-meta a:hover {
+    color: var(--text);
+  }
 }
 
 /* ---- Review queue rows -------------------------------------------------- */
@@ -4455,8 +4580,10 @@ a.card {
   color: var(--text-muted);
 }
 
-.review-modal-link:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .review-modal-link:hover {
+    color: var(--text);
+  }
 }
 
 .field {
@@ -4583,8 +4710,10 @@ a.card {
   color: var(--text);
 }
 
-.bell-item:hover {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .bell-item:hover {
+    background: var(--surface-hover);
+  }
 }
 
 .bell-item-name {
@@ -4618,8 +4747,10 @@ a.card {
   text-decoration: none;
 }
 
-.bell-pop-foot:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .bell-pop-foot:hover {
+    color: var(--text);
+  }
 }
 
 .bell-pop .empty-small,
@@ -4646,8 +4777,10 @@ a.card {
   text-decoration: none;
 }
 
-.more-item.more-item:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .more-item.more-item:hover {
+    color: var(--text);
+  }
 }
 
 /* The icons are wayfinding, not content: they sit back from the label so a
@@ -4657,12 +4790,16 @@ a.card {
   color: var(--text-faint);
 }
 
-.more-item:hover svg {
-  color: var(--text-muted);
+@media (hover: hover) {
+  .more-item:hover svg {
+    color: var(--text-muted);
+  }
 }
 
-.more-item:hover {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .more-item:hover {
+    background: var(--surface-hover);
+  }
 }
 
 .more-divider {
@@ -4721,10 +4858,17 @@ a.card {
   transition: transform 0.12s ease;
 }
 
-.palette-swatch:hover,
+
 .palette-swatch:focus-visible {
   outline: none;
   transform: scale(1.04);
+}
+
+@media (hover: hover) {
+  .palette-swatch:hover {
+    outline: none;
+    transform: scale(1.04);
+  }
 }
 
 /* Two literal colours, like the crop rectangle: this tick sits on whatever the
@@ -4927,8 +5071,10 @@ a.card {
   border-bottom: 1px solid var(--border-strong);
 }
 
-.font-name a:hover {
-  border-bottom-color: var(--text);
+@media (hover: hover) {
+  .font-name a:hover {
+    border-bottom-color: var(--text);
+  }
 }
 
 .font-foundry {
@@ -4995,9 +5141,11 @@ a.card {
   text-decoration: none;
 }
 
-.font-match:hover {
-  border-color: var(--border-strong-hover);
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .font-match:hover {
+    border-color: var(--border-strong-hover);
+    background: var(--surface-hover);
+  }
 }
 
 /* The service is the label, the family is the answer -- so the service recedes
@@ -5280,8 +5428,10 @@ a.card {
   border-bottom: 1px solid var(--border-strong);
 }
 
-.prose-link:hover {
-  border-bottom-color: var(--text);
+@media (hover: hover) {
+  .prose-link:hover {
+    border-bottom-color: var(--text);
+  }
 }
 
 /* Numbered because the order is the point -- it's a sequence, not a list of
@@ -5339,8 +5489,10 @@ a.card {
   text-decoration: none;
 }
 
-.prose-cta-link:hover {
-  background: var(--invert-bg-hover);
+@media (hover: hover) {
+  .prose-cta-link:hover {
+    background: var(--invert-bg-hover);
+  }
 }
 
 /* ---- Case study --------------------------------------------------------- */
@@ -5635,9 +5787,11 @@ a.card {
   transition: border-color 0.12s ease, color 0.12s ease;
 }
 
-.faq-q:hover .faq-chevron {
-  border-color: var(--border-strong);
-  color: var(--text);
+@media (hover: hover) {
+  .faq-q:hover .faq-chevron {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
 }
 
 /* The icon turns, not its holder. */
@@ -5672,8 +5826,10 @@ a.card {
   white-space: nowrap;
 }
 
-.feature-rotator-more:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .feature-rotator-more:hover {
+    color: var(--text);
+  }
 }
 
 /* ---- Sharing ------------------------------------------------------------ */
@@ -5728,8 +5884,10 @@ a.card {
   cursor: pointer;
 }
 
-.share-copy:hover {
-  background: var(--invert-bg-hover);
+@media (hover: hover) {
+  .share-copy:hover {
+    background: var(--invert-bg-hover);
+  }
 }
 
 .share-revoke.share-revoke {
@@ -5844,9 +6002,11 @@ a.card {
   transition: background 0.12s ease, border-color 0.12s ease;
 }
 
-.load-more:hover {
-  background: var(--surface-hover);
-  border-color: var(--border-strong-hover);
+@media (hover: hover) {
+  .load-more:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-strong-hover);
+  }
 }
 
 .load-more-count {
@@ -5908,8 +6068,10 @@ a.card {
   text-decoration: none;
 }
 
-.site-footer-links a:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .site-footer-links a:hover {
+    color: var(--text);
+  }
 }
 
 .site-footer-links svg {
@@ -5970,10 +6132,27 @@ a.card {
   transition: opacity 0.12s ease;
 }
 
-.card:hover .card-actions,
+
 .card-actions:focus-within,
 .card-actions[data-favorite="true"] {
   opacity: 1;
+}
+
+@media (hover: hover) {
+  .card:hover .card-actions {
+    opacity: 1;
+  }
+}
+
+/* A touch screen has no hover to reveal them with, so on a website or
+   component card they are always there. Not on a visual tile: two across on a
+   phone, a pair of buttons on every picture covered the pictures, and the
+   lightbox a tap opens carries the same heart and bookmark. */
+@media (hover: none) {
+  .card .card-actions,
+  .pick-caption {
+    opacity: 1;
+  }
 }
 
 .card-actions .icon-btn {
@@ -6016,8 +6195,10 @@ a.card {
   color: var(--text);
 }
 
-.collection-option:hover {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .collection-option:hover {
+    background: var(--surface-hover);
+  }
 }
 
 .collection-option-in {
@@ -6143,8 +6324,10 @@ a.card {
   cursor: pointer;
 }
 
-.link-btn.link-btn:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .link-btn.link-btn:hover {
+    color: var(--text);
+  }
 }
 
 .placeholder-page {
@@ -6326,8 +6509,10 @@ a.card {
   color: var(--text);
 }
 
-.bulk-actions button:hover:not(:disabled) {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .bulk-actions button:hover:not(:disabled) {
+    background: var(--surface-hover);
+  }
 }
 
 .bulk-actions button.primary {
@@ -6336,9 +6521,11 @@ a.card {
   color: var(--invert-text);
 }
 
-.bulk-actions button.primary:hover:not(:disabled) {
-  background: var(--invert-bg-hover);
-  border-color: var(--invert-bg-hover);
+@media (hover: hover) {
+  .bulk-actions button.primary:hover:not(:disabled) {
+    background: var(--invert-bg-hover);
+    border-color: var(--invert-bg-hover);
+  }
 }
 
 .bulk-actions button:disabled {
@@ -6464,8 +6651,10 @@ a.card {
   color: var(--text-muted);
 }
 
-.bulk-select-all:hover .bulk-select-all-label {
-  color: var(--text);
+@media (hover: hover) {
+  .bulk-select-all:hover .bulk-select-all-label {
+    color: var(--text);
+  }
 }
 
 /* Collections */
@@ -6497,8 +6686,10 @@ a.card {
   transition: background 0.12s ease;
 }
 
-.page-list-open.page-list-open:hover {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .page-list-open.page-list-open:hover {
+    background: var(--surface-hover);
+  }
 }
 
 /* Sort menu */
@@ -6529,8 +6720,10 @@ a.card {
   cursor: pointer;
 }
 
-.sort-btn:hover {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .sort-btn:hover {
+    background: var(--surface-hover);
+  }
 }
 
 .sort-pop {
@@ -6570,8 +6763,10 @@ a.card {
   cursor: pointer;
 }
 
-.sort-option:hover {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .sort-option:hover {
+    background: var(--surface-hover);
+  }
 }
 
 .sort-check {
@@ -6608,10 +6803,12 @@ a.card {
   transition: border-color 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease;
 }
 
-.collection-card:hover .collection-cover {
-  border-color: var(--border-strong-hover);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .collection-card:hover .collection-cover {
+    border-color: var(--border-strong-hover);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+  }
 }
 
 .collection-cover-hero {
@@ -6745,8 +6942,10 @@ a.card {
   cursor: pointer;
 }
 
-.auth-submit:hover:not(:disabled) {
-  background: var(--accent-solid-hover);
+@media (hover: hover) {
+  .auth-submit:hover:not(:disabled) {
+    background: var(--accent-solid-hover);
+  }
 }
 
 .auth-submit:disabled {
@@ -6770,8 +6969,10 @@ a.card {
   cursor: pointer;
 }
 
-.auth-forgot:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .auth-forgot:hover {
+    color: var(--text);
+  }
 }
 
 .auth-notice {
@@ -7115,8 +7316,10 @@ a.card {
   cursor: pointer;
 }
 
-.size-switch button:hover:not(.active) {
-  color: var(--text);
+@media (hover: hover) {
+  .size-switch button:hover:not(.active) {
+    color: var(--text);
+  }
 }
 
 .size-switch button.active {
@@ -7241,16 +7444,25 @@ a.card {
   cursor: pointer;
 }
 
-.folder:hover {
-  border-color: var(--border-strong);
-  color: var(--text);
+@media (hover: hover) {
+  .folder:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
 }
 
-.folder-on,
-.folder-on:hover {
+.folder-on {
   background: var(--invert-bg);
   border-color: var(--invert-bg);
   color: var(--invert-text);
+}
+
+@media (hover: hover) {
+  .folder-on:hover {
+    background: var(--invert-bg);
+    border-color: var(--invert-bg);
+    color: var(--invert-text);
+  }
 }
 
 .folder-name {
@@ -7324,8 +7536,10 @@ a.card {
   display: none;
 }
 
-.resource-row:hover {
-  background: var(--surface-sunken);
+@media (hover: hover) {
+  .resource-row:hover {
+    background: var(--surface-sunken);
+  }
 }
 
 /* The whole row opens the link, because the whole row IS the link -- a
@@ -7366,8 +7580,10 @@ a.card {
   position: relative;
 }
 
-.headline-item:has(.stretch-link):hover {
-  background: var(--surface-sunken);
+@media (hover: hover) {
+  .headline-item:has(.stretch-link):hover {
+    background: var(--surface-sunken);
+  }
 }
 
 /* Anything in a stretched row that is its own link or control has to come up
@@ -7413,8 +7629,10 @@ a.card {
   text-decoration: none;
 }
 
-.resource-title:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .resource-title:hover {
+    text-decoration: underline;
+  }
 }
 
 .resource-domain {
@@ -7464,9 +7682,11 @@ a.card {
 
 /* Clicking a tag opens that folder -- the same move as clicking the folder
    itself, from wherever you happened to spot the word. */
-.resource-tags .chip-filter:hover {
-  background: var(--invert-bg);
-  color: var(--invert-text);
+@media (hover: hover) {
+  .resource-tags .chip-filter:hover {
+    background: var(--invert-bg);
+    color: var(--invert-text);
+  }
 }
 
 .resource-actions {
@@ -7477,10 +7697,16 @@ a.card {
   opacity: 0;
 }
 
-.resource-row:hover .resource-actions,
+
 .resource-actions:focus-within,
 .resource-actions:has([data-favorite="true"]) {
   opacity: 1;
+}
+
+@media (hover: hover) {
+  .resource-row:hover .resource-actions {
+    opacity: 1;
+  }
 }
 
 /* A touch screen has no hover to reveal them with. */
@@ -7533,8 +7759,10 @@ a.card {
   overflow: hidden;
 }
 
-.resource-card:hover .resource-card-title {
-  text-decoration: underline;
+@media (hover: hover) {
+  .resource-card:hover .resource-card-title {
+    text-decoration: underline;
+  }
 }
 
 .resource-card-summary {
@@ -7559,8 +7787,10 @@ a.card {
   z-index: 1;
 }
 
-.resource-card:hover .resource-actions {
-  opacity: 1;
+@media (hover: hover) {
+  .resource-card:hover .resource-actions {
+    opacity: 1;
+  }
 }
 
 .library-loading .resource-card .skeleton-disc {
@@ -7580,8 +7810,10 @@ a.card {
   margin-left: auto;
 }
 
-.headline-item:hover .resource-actions {
-  opacity: 1;
+@media (hover: hover) {
+  .headline-item:hover .resource-actions {
+    opacity: 1;
+  }
 }
 
 .resource-modal-link {
@@ -7675,8 +7907,10 @@ a.card {
   white-space: nowrap;
 }
 
-.shared-cta-btn:hover {
-  opacity: 0.88;
+@media (hover: hover) {
+  .shared-cta-btn:hover {
+    opacity: 0.88;
+  }
 }
 
 /* A collection and a folder carry their own name, so the owner moves to a
@@ -7803,8 +8037,10 @@ a.card {
   color: var(--invert-text);
 }
 
-.shared-invite-primary:hover {
-  background: var(--invert-bg-hover);
+@media (hover: hover) {
+  .shared-invite-primary:hover {
+    background: var(--invert-bg-hover);
+  }
 }
 
 .shared-invite-secondary {
@@ -7812,8 +8048,10 @@ a.card {
   color: var(--text);
 }
 
-.shared-invite-secondary:hover {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .shared-invite-secondary:hover {
+    background: var(--surface-hover);
+  }
 }
 
 /* A shared resource row has no controls at all, so the space the actions would
@@ -7859,13 +8097,20 @@ a.card {
   cursor: pointer;
 }
 
-.share-scope:hover {
-  border-color: var(--border-strong);
+@media (hover: hover) {
+  .share-scope:hover {
+    border-color: var(--border-strong);
+  }
 }
 
-.share-scope-on,
-.share-scope-on:hover {
+.share-scope-on {
   border-color: var(--text);
+}
+
+@media (hover: hover) {
+  .share-scope-on:hover {
+    border-color: var(--text);
+  }
 }
 
 .share-scope-text strong {
@@ -8056,11 +8301,13 @@ a.card {
   }
 }
 
-.arcade-launch:hover {
-  box-shadow:
-    0 0 0 1px var(--border-strong),
-    0 3px 14px rgba(var(--ramp-mid-rgb), 0.5),
-    0 12px 34px rgba(var(--ramp-mid-rgb), 0.32);
+@media (hover: hover) {
+  .arcade-launch:hover {
+    box-shadow:
+      0 0 0 1px var(--border-strong),
+      0 3px 14px rgba(var(--ramp-mid-rgb), 0.5),
+      0 12px 34px rgba(var(--ramp-mid-rgb), 0.32);
+  }
 }
 
 /* Not a transform: `arcade-arrive` owns that property, and an animation beats
@@ -8422,9 +8669,11 @@ a.card {
   transition: background 0.12s ease;
 }
 
-.import-actions button:hover:not(:disabled) {
-  background: var(--invert-bg-hover);
-  border-color: var(--invert-bg-hover);
+@media (hover: hover) {
+  .import-actions button:hover:not(:disabled) {
+    background: var(--invert-bg-hover);
+    border-color: var(--invert-bg-hover);
+  }
 }
 
 .import-actions button:disabled {
@@ -8581,8 +8830,10 @@ a.card {
   position: relative;
 }
 
-.visual-card-wrap:hover .card-actions {
-  opacity: 1;
+@media (hover: hover) {
+  .visual-card-wrap:hover .card-actions {
+    opacity: 1;
+  }
 }
 
 .visual-card {
@@ -8608,8 +8859,10 @@ a.card {
   transition: transform 0.6s var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1));
 }
 
-.visual-card:hover img {
-  transform: scale(1.015);
+@media (hover: hover) {
+  .visual-card:hover img {
+    transform: scale(1.015);
+  }
 }
 
 /* Title and credit sit under the picture on a scrim, shown on hover and
@@ -8628,9 +8881,15 @@ a.card {
   transition: opacity 0.15s ease;
 }
 
-.visual-card:hover .visual-card-caption,
+
 .visual-card:focus-visible .visual-card-caption {
   opacity: 1;
+}
+
+@media (hover: hover) {
+  .visual-card:hover .visual-card-caption {
+    opacity: 1;
+  }
 }
 
 @media (hover: none) {
@@ -8678,8 +8937,10 @@ a.card {
   text-decoration: none;
 }
 
-.visual-pending-row:hover {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .visual-pending-row:hover {
+    background: var(--surface-hover);
+  }
 }
 
 .visual-pending-name {
@@ -8827,8 +9088,10 @@ a.card {
   opacity: 0.45;
 }
 
-.pick-tile:not(.pick-tile-selected):hover img {
-  opacity: 0.8;
+@media (hover: hover) {
+  .pick-tile:not(.pick-tile-selected):hover img {
+    opacity: 0.8;
+  }
 }
 
 /* The tick. An empty ring until chosen, then a filled disc with a check.
@@ -8866,9 +9129,15 @@ a.card {
   outline-offset: 2px;
 }
 
-.pick-tile:hover .pick-caption,
+
 .pick-tile:focus-visible .pick-caption {
   opacity: 1;
+}
+
+@media (hover: hover) {
+  .pick-tile:hover .pick-caption {
+    opacity: 1;
+  }
 }
 
 .pick-bar-count {
@@ -8911,8 +9180,10 @@ a.card {
   cursor: pointer;
 }
 
-.pick-cancel:hover {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .pick-cancel:hover {
+    background: var(--surface-hover);
+  }
 }
 
 /* Already in your library from an earlier pull: present so you can see what
@@ -8923,10 +9194,16 @@ a.card {
 
 /* Doubled to outrank the unselected-tile dimming and its hover, which
    would otherwise brighten a tile you can't choose. */
-.pick-tile.pick-tile-saved img,
-.pick-tile.pick-tile-saved:hover img {
+.pick-tile.pick-tile-saved img {
   opacity: 0.3;
   filter: grayscale(1);
+}
+
+@media (hover: hover) {
+  .pick-tile.pick-tile-saved:hover img {
+    opacity: 0.3;
+    filter: grayscale(1);
+  }
 }
 
 .pick-saved-badge {
@@ -8956,10 +9233,12 @@ a.card {
   cursor: pointer;
 }
 
-.pick-bar .primary:hover:not(:disabled),
-.pick-failed-actions .primary:hover {
-  background: var(--invert-bg-hover);
-  border-color: var(--invert-bg-hover);
+@media (hover: hover) {
+  .pick-bar .primary:hover:not(:disabled),
+  .pick-failed-actions .primary:hover {
+    background: var(--invert-bg-hover);
+    border-color: var(--invert-bg-hover);
+  }
 }
 
 .pick-bar .primary:disabled {
@@ -9268,9 +9547,11 @@ a.card {
   height: 38px;
 }
 
-.lightbox-icon:hover,
-.lightbox-nav:hover {
-  background: rgba(255, 255, 255, 0.18);
+@media (hover: hover) {
+  .lightbox-icon:hover,
+  .lightbox-nav:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
 }
 
 /* The picture and its caption, centred in what's left of the screen. The
@@ -9334,8 +9615,10 @@ a.card {
   color: inherit;
 }
 
-.lightbox-caption-credit a:hover {
-  color: #f2f2f3;
+@media (hover: hover) {
+  .lightbox-caption-credit a:hover {
+    color: #f2f2f3;
+  }
 }
 
 .lightbox-nav {
@@ -9444,8 +9727,10 @@ a.card {
   line-height: 1.3;
 }
 
-.lightbox-title.lightbox-title:hover {
-  border-bottom-color: var(--border);
+@media (hover: hover) {
+  .lightbox-title.lightbox-title:hover {
+    border-bottom-color: var(--border);
+  }
 }
 
 .lightbox-title.lightbox-title:focus {
@@ -9469,8 +9754,10 @@ a.card {
   color: var(--text-secondary);
 }
 
-.lightbox-panel .lightbox-caption-credit a:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .lightbox-panel .lightbox-caption-credit a:hover {
+    color: var(--text);
+  }
 }
 
 /* Who made it leads; the original file follows at the same size in grey.
@@ -9543,8 +9830,10 @@ a.card {
   text-decoration: none;
 }
 
-.lightbox-caption-credit a:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .lightbox-caption-credit a:hover {
+    text-decoration: underline;
+  }
 }
 
 .lightbox-section-head {
@@ -9591,8 +9880,10 @@ a.card {
   cursor: pointer;
 }
 
-.ai-status button:hover {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .ai-status button:hover {
+    background: var(--surface-hover);
+  }
 }
 
 .ai-status-working {
@@ -9640,9 +9931,11 @@ a.card {
   text-decoration: none;
 }
 
-.lightbox-original:hover {
-  color: var(--text);
-  text-decoration: underline;
+@media (hover: hover) {
+  .lightbox-original:hover {
+    color: var(--text);
+    text-decoration: underline;
+  }
 }
 
 /* The panel's close: its own row at the top, right-aligned, in a round
@@ -9670,8 +9963,10 @@ a.card {
   transition: background 0.12s ease;
 }
 
-.lightbox-panel-close:hover {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .lightbox-panel-close:hover {
+    background: var(--surface-hover);
+  }
 }
 
 /* The app's one tooltip (app/_ui/Tooltips.js): a grey pill under the control,
@@ -9839,9 +10134,15 @@ a.card {
   transition: background-color 0.15s ease;
 }
 
-.copy-ai .copy-ai-btn.copy-ai-btn:hover:not(:disabled),
+
 .copy-ai .copy-ai-btn.copy-ai-btn[aria-expanded="true"] {
   background: var(--chip-strong-bg);
+}
+
+@media (hover: hover) {
+  .copy-ai .copy-ai-btn.copy-ai-btn:hover:not(:disabled) {
+    background: var(--chip-strong-bg);
+  }
 }
 
 /* The arrow says it opens something, in the label's grey, and turns over
@@ -9883,8 +10184,10 @@ a.card {
   text-align: left;
 }
 
-.copy-ai-menu .more-item.more-item:hover {
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .copy-ai-menu .more-item.more-item:hover {
+    background: var(--surface-hover);
+  }
 }
 
 .copy-ai-menu .more-item svg {
@@ -10172,8 +10475,10 @@ a.card {
   transition: background 0.12s ease;
 }
 
-.extension-download:hover {
-  background: var(--invert-bg-hover);
+@media (hover: hover) {
+  .extension-download:hover {
+    background: var(--invert-bg-hover);
+  }
 }
 
 .connect-copy.connect-copy,
@@ -10193,9 +10498,11 @@ a.card {
   cursor: pointer;
 }
 
-.connect-copy.connect-copy:hover,
-.connect-revoke.connect-revoke:hover {
-  background: var(--surface-sunken);
+@media (hover: hover) {
+  .connect-copy.connect-copy:hover,
+  .connect-revoke.connect-revoke:hover {
+    background: var(--surface-sunken);
+  }
 }
 
 .connect-switch {
@@ -10394,8 +10701,10 @@ a.card {
   text-decoration: none;
 }
 
-.connect-note-link:hover {
-  opacity: 0.9;
+@media (hover: hover) {
+  .connect-note-link:hover {
+    opacity: 0.9;
+  }
 }
 
 @media (max-width: 700px) {
@@ -10452,6 +10761,8 @@ a.card {
   cursor: pointer;
 }
 
-.design-trying button:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .design-trying button:hover {
+    color: var(--text);
+  }
 }

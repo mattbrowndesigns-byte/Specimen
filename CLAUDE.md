@@ -2655,11 +2655,22 @@ tags with `TagRow`'s `max` instead of wrapping a fixed four; the progress
 panel's "All features" link poked out of the panel below 900px and goes with
 the hidden tip; a record's title is `TitleField`, a textarea that grows, because
 an input can't wrap and a long name was cut off mid-word; and a component's
-date reads like a site's. Not fixed: iOS keeps `:hover` after a tap, so a
-tapped row stays highlighted -- the cure is gating hover rules on
-`(hover: hover)`, which touches most of the stylesheet. A tooltip that showed
-in the shots came from Playwright's mouse-style taps; `Tooltips.js` already
-ignores touch.
+date reads like a site's. A tooltip that showed in the shots came from
+Playwright's mouse-style taps; `Tooltips.js` already ignores touch.
+
+**Every `:hover` rule sits inside `@media (hover: hover)`, and a new one has to
+too.** iOS applies `:hover` on a tap and keeps it until you tap something else,
+so a tapped row, chip or button stayed highlighted. All 195 hover rules in
+`globals.css` and `refined.css` were wrapped by a script that parsed the
+nesting and split the 13 selector lists that mixed hover with other states, so
+the rest of each rule still applies everywhere. Desktop was fingerprinted
+before and after on four screens (every element's computed style, identical);
+a mouse still changes the Filters border, a touch screen doesn't. Anything that
+was only *revealed* on hover needs a `(hover: none)` answer of its own: the
+resource row's controls and the visual caption already had one, and a website
+or component card's heart and bookmark and the picker's captions got one. Not
+a visual tile's buttons -- two across they covered the pictures, and the
+lightbox has them. Elevated was left alone, being frozen.
 
 **Every button is a capsule in three kinds, and there is one tick.** Solid for the one
 main action (orange in a dialog or popover, ink on a page), filled grey for the rest, 30px

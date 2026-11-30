@@ -460,6 +460,12 @@ absent from the server HTML; without the suppression every page logs a
 hydration mismatch. It has to stay inline in `<head>` or the light palette
 paints first and the theme arrives as a flash.
 
+**GitHub resources are named from the URL, not the title** (`githubTitle` in
+`lib/pageMeta.js`). GitHub's titles say where you are: a profile is "login -
+Overview", so cleaning kept "Overview". A profile is the person's name, a repo
+its name, a file or folder below it "name · repo", and a SKILL.md or README is
+named after its folder. It needs no fetch, so a refused one still gets a name.
+
 **Gemini model is `gemini-3.6-flash`.** `gemini-2.0-flash` is retired and 404s.
 The `generateContent` request/response shape is unchanged.
 
@@ -893,8 +899,12 @@ walk, on the grounds that it had been waited out: on 2026-11-23 the first model
 was spent, the second busy, and the third never asked. A model with others
 behind it now gets two attempts, the last one four, all inside `BUDGET_MS`
 (50s), which also caps the attempts that used to get 50s *each* in a 60s route.
-A timeout doesn't move on: it has spent the next model's time, and shortening it
-would cut off the capable model's slow good answers. One model busy means the
+A vision call's timeout doesn't move on: it has spent the next model's time, and
+shortening it would cut off the capable model's slow good answers. Text-only
+calls (`describeResource`, `guessSiteName`) are the exception: they answer in
+seconds, so each model but the last gets 15s (`TEXT_MODEL_TIMEOUT_MS`) and a
+timeout moves on. On 2026-11-30 the first model hung on every resource save for
+an hour, 50s apiece, and the other two were never asked. One model busy means the
 day isn't declared spent. The fallbacks are not a downgrade, they are the days that used to fail:
 the capable model answers whenever it can, and the others only ever see a
 request that would otherwise have been refused outright. Both were tested

@@ -1043,6 +1043,22 @@ h1 {
     box-shadow: 0 24px 40px rgba(0, 0, 0, 0.25);
   }
 
+  /* Add stays a card rather than becoming a sheet like the two above -- it is
+     a choice of four, not a page of links -- but it runs margin to margin
+     instead of 300px pinned to the button, which left a ragged strip of page
+     showing down its left side. The bar is its containing block, so its edges
+     land on the wordmark's line and the menu button's. */
+  .utility-bar .add-menu {
+    position: static;
+  }
+
+  .utility-bar .add-pop {
+    top: calc(100% + 8px);
+    left: var(--grid-margin);
+    right: var(--grid-margin);
+    width: auto;
+  }
+
   /* A finger, not a pointer: 44px rows, a size up in type. */
   .utility-bar .more-item.more-item {
     min-height: 44px;

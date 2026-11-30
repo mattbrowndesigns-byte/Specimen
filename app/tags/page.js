@@ -7,6 +7,7 @@ import TagBoard, { familiesOf } from "../_ui/TagBoard";
 import { ConfirmDialog, GroupDialog, LimitDialog, MergeDialog, RenameDialog, plural } from "../_ui/TagDialogs";
 import { KINDS } from "../_ui/kinds";
 import { CUSTOM_LIMIT, countsByKind, customInUse, groupsFor, kindLabel, kindList } from "@/lib/tagGroups";
+import { formatCount } from "@/lib/formatCount";
 
 // The vocabulary, and the one place it's tidied.
 //
@@ -421,11 +422,11 @@ export default function TagsPage() {
                             aria-current={here ? "true" : undefined}
                             onClick={() => open(item.group.key, item.kind)}
                           >
-                            <span>
+                            <span data-tip={item.group.label.length > 22 ? item.group.label : undefined}>
                               {item.group.label}
                               {item.off && <small> on {kindLabel(item.kind)}</small>}
                             </span>
-                            <span className="tag-rail-count">{tagsOn(item) || ""}</span>
+                            <span className="tag-rail-count">{tagsOn(item) ? formatCount(tagsOn(item)) : ""}</span>
                           </button>
                         );
                       })}

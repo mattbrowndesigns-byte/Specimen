@@ -4,6 +4,7 @@ import { currentUser } from "@/lib/supabaseServer";
 import { UNAUTHORIZED, NOT_FOUND } from "@/lib/ownership";
 import { slugify } from "@/lib/tagGroups";
 import { absorbStarter, unseenTagIds } from "@/lib/tagStarters";
+import { TAG_LABEL_MAX, tooLong } from "@/lib/textLimits";
 
 // A tag's name and whether it's approved. Not its group: that is the question
 // it answers, and changing it rewrote a rule the AI reads.
@@ -16,6 +17,9 @@ export async function PATCH(request, { params }) {
   const update = {};
 
   if (typeof body.label === "string" && body.label.trim()) {
+    if (tooLong(body.label.trim(), TAG_LABEL_MAX)) {
+      return NextResponse.json({ error: "A tag can be up to " + TAG_LABEL_MAX + " characters" }, { status: 400 });
+    }
     update.label = body.label.trim();
   }
   if (typeof body.is_approved === "boolean") {

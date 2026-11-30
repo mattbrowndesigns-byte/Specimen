@@ -32,8 +32,13 @@ function hueFor(text) {
   return h;
 }
 
+// Any letter or digit, in any script. The test used to be [a-z0-9], so
+// "Đặng" was badged N (the first plain-ASCII letter), "🦊 <script>" S, and a
+// Japanese name fell through to its domain.
+const LETTER = /[\p{L}\p{N}]/u;
+
 function letterSource(alt, url) {
-  if (alt && /[a-z0-9]/i.test(alt)) return alt.trim();
+  if (alt && LETTER.test(alt)) return alt.trim();
   try {
     return new URL(url).hostname.replace(/^www\./, "");
   } catch {
@@ -57,7 +62,13 @@ export default function Favicon({ url, faviconUrl, fills = true, alt }) {
   // the same circle, so a row of saves never has a gap where a mark should be.
   if (!src) {
     const source = letterSource(alt, url);
-    const letter = (source.match(/[a-z0-9]/i)?.[0] || "?").toUpperCase();
+    // Whole graphemes, so a base letter keeps its accent ("Ó", not "O" and a
+    // stray combining mark).
+    const graphemes =
+      typeof Intl !== "undefined" && Intl.Segmenter
+        ? [...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(source)].map((g) => g.segment)
+        : [...source];
+    const letter = (graphemes.find((g) => LETTER.test(g)) || "?").toLocaleUpperCase();
     return (
       <span
         className="favicon-badge favicon-badge-letter"

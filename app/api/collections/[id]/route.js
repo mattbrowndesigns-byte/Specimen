@@ -3,6 +3,7 @@ import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { currentUser } from "@/lib/supabaseServer";
 import { UNAUTHORIZED, NOT_FOUND, ownsCollection } from "@/lib/ownership";
 import { allRows } from "@/lib/paging";
+import { COLLECTION_NAME_MAX, tooLong } from "@/lib/textLimits";
 
 export const dynamic = "force-dynamic";
 
@@ -51,6 +52,9 @@ export async function PATCH(request, { params }) {
   const name = (body.name || "").trim();
   if (!name) {
     return NextResponse.json({ error: "A collection needs a name" }, { status: 400 });
+  }
+  if (tooLong(name, COLLECTION_NAME_MAX)) {
+    return NextResponse.json({ error: "A collection name can be up to " + COLLECTION_NAME_MAX + " characters" }, { status: 400 });
   }
 
   const supabase = supabaseAdmin();

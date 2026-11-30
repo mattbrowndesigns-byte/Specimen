@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { latestCapture } from "@/lib/captures";
 import LibraryBrowser from "./LibraryBrowser";
+import { displayDomain } from "@/lib/displayDomain";
 import { useDemoHold } from "./demoState";
 
 const ADAPTER = {
@@ -9,8 +10,10 @@ const ADAPTER = {
   date: (site) => site.saved_at,
   href: (site) => `/sites/${site.id}`,
   externalUrl: (site) => site.url,
-  name: (site) => site.name || site.domain,
-  meta: (site) => site.domain,
+  name: (site) => site.name || displayDomain(site.domain),
+  // Nothing when the name already is the domain: a site with no name of its
+  // own used to read "example.com  example.com".
+  meta: (site) => (site.name && site.name !== site.domain ? displayDomain(site.domain) : null),
   thumb: (site) => latestCapture(site.capture, "desktop")?.thumb_url || null,
   faviconUrl: (site) => site.favicon_url || null,
   // Not a constant, because there are now three reasons a site has no picture

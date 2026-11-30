@@ -30,6 +30,17 @@ import NoMatches from "./NoMatches";
 import LibrarySkeleton from "./LibrarySkeleton";
 import useEdgeFade from "./useEdgeFade";
 import { useDemoHold } from "./demoState";
+import { displayDomain } from "@/lib/displayDomain";
+import { formatCount } from "@/lib/formatCount";
+
+// A resource whose title was cleared, or never found, is called by its domain
+// -- and then the domain isn't printed a second time beside itself.
+function resourceName(resource) {
+  return resource.title || displayDomain(resource.domain);
+}
+function hasOwnTitle(resource) {
+  return Boolean(resource.title) && resource.title !== resource.domain;
+}
 
 // The library's three views, in the same order. A resource card has no
 // picture and doesn't pretend to: it is the brand mark, the name, where it
@@ -444,7 +455,7 @@ export default function ResourcesTab({
                 >
                   {on ? <FolderOpen size={17} /> : <Folder size={17} />}
                   <span className="folder-name">{tag.label}</span>
-                  <span className="folder-count">{tag.count}</span>
+                  <span className="folder-count">{formatCount(tag.count)}</span>
                 </button>
               );
             })}
@@ -614,9 +625,9 @@ export default function ResourcesTab({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {resource.title}
+                {resourceName(resource)}
               </a>
-              <span className="resource-domain">{resource.domain}</span>
+              {hasOwnTitle(resource) && <span className="resource-domain">{displayDomain(resource.domain)}</span>}
 
               {describing.has(resource.id) || resource.demoDescribing ? (
                 <span className="resource-card-summary resource-summary-pending">Describing…</span>
@@ -667,9 +678,9 @@ export default function ResourcesTab({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {resource.title}
+                    {resourceName(resource)}
                   </a>
-                  <span className="resource-domain">{resource.domain}</span>
+                  {hasOwnTitle(resource) && <span className="resource-domain">{displayDomain(resource.domain)}</span>}
                 </span>
 
                 {describing.has(resource.id) || resource.demoDescribing ? (
@@ -737,9 +748,9 @@ export default function ResourcesTab({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {resource.title}
+                {resourceName(resource)}
               </a>
-              <span className="row-domain">{resource.domain}</span>
+              {hasOwnTitle(resource) && <span className="row-domain">{displayDomain(resource.domain)}</span>}
               <span className="resource-actions headline-actions">
                 <button
                   className="icon-btn"
@@ -770,7 +781,7 @@ export default function ResourcesTab({
             Load More
           </button>
           <span className="load-more-count">
-            Showing {page.length} of {filtered.length}
+            Showing {formatCount(page.length)} of {formatCount(filtered.length)}
           </span>
         </div>
       )}

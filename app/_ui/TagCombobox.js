@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useRef, useState } from "react";
+import { TAG_LABEL_MAX } from "@/lib/textLimits";
 
 // assigned: [{id, label, is_approved}]
 // available: [{id, label, usage_count}] -- tags in this facet not yet assigned
@@ -79,6 +80,7 @@ export default function TagCombobox({ assigned, available, onAdd, onRemove, onCr
           ref={inputRef}
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
+          maxLength={TAG_LABEL_MAX}
           onFocus={handleFocus}
           onKeyDown={handleKeyDown}
           placeholder={assigned.length === 0 ? "Add tags…" : ""}

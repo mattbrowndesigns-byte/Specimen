@@ -11,6 +11,11 @@ import DemoClarity from "./_ui/DemoClarity";
 import SiteAnalytics from "./_ui/SiteAnalytics";
 import Tooltips from "./_ui/Tooltips";
 import DesignOverrides from "./_ui/DesignOverrides";
+// The worst-case data switch, for stress-testing layouts on the dev server.
+// Required behind the NODE_ENV test rather than imported, so the production
+// build drops the module -- and its fake library -- entirely.
+const DevFixtures =
+  process.env.NODE_ENV === "development" ? require("./_ui/DevFixtures").default : null;
 
 // The wordmark face, self-hosted by next/font rather than fetched from Google
 // at runtime: no third-party request on every page load, and no flash of a
@@ -57,6 +62,8 @@ export default function RootLayout({ children }) {
         <DemoClarity />
         <Tooltips />
         <DesignOverrides />
+        {/* Worst-case data switch for stress-testing layouts. Dev server only. */}
+        {DevFixtures && <DevFixtures />}
       </body>
     </html>
   );

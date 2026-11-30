@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import UtilityBar from "../_ui/UtilityBar";
 import RecordGrid from "../_ui/RecordGrid";
 import SiteFooter from "../_ui/SiteFooter";
+import { formatCount } from "@/lib/formatCount";
 
 export default function FavoritesPage() {
   const [entries, setEntries] = useState(null);
@@ -68,7 +69,7 @@ export default function FavoritesPage() {
           <>
             <p className="results-bar">
               <span>
-                {entries.length} {entries.length === 1 ? "item" : "items"}
+                {formatCount(entries.length)} {entries.length === 1 ? "item" : "items"}
               </span>
             </p>
             <RecordGrid

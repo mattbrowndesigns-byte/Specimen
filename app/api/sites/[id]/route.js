@@ -4,6 +4,7 @@ import { attachCapturesAndTags } from "@/lib/siteQueries";
 import { captureFiles, removeUnshared } from "@/lib/storage";
 import { currentUser } from "@/lib/supabaseServer";
 import { UNAUTHORIZED, NOT_FOUND, ownsSite } from "@/lib/ownership";
+import { NAME_MAX, tooLong } from "@/lib/textLimits";
 
 export async function GET(request, { params }) {
   const user = await currentUser();
@@ -47,7 +48,12 @@ export async function PATCH(request, { params }) {
   const body = await request.json();
   const update = {};
 
-  if (typeof body.name === "string") update.name = body.name.trim();
+  if (typeof body.name === "string") {
+    if (tooLong(body.name.trim(), NAME_MAX)) {
+      return NextResponse.json({ error: "A name can be up to " + NAME_MAX + " characters" }, { status: 400 });
+    }
+    update.name = body.name.trim();
+  }
   if (typeof body.summary === "string") update.summary = body.summary;
   if (typeof body.notes === "string") update.notes = body.notes;
   if (typeof body.needs_review === "boolean") update.needs_review = body.needs_review;

@@ -338,6 +338,7 @@ export default function SiteDetailPage({ params }) {
             alt={site.name}
           />
           <TitleField
+            placeholder={site.domain}
             value={nameDraft}
             onChange={setNameDraft}
             onCommit={() => nameDraft !== site.name && saveField("name", nameDraft)}

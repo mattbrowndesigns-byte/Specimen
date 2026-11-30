@@ -7,6 +7,7 @@ import UtilityBar from "../_ui/UtilityBar";
 import Favicon from "../_ui/Favicon";
 import SiteFooter from "../_ui/SiteFooter";
 import { BUILT_IN_GROUPS } from "@/lib/tagGroups";
+import ClampedSummary from "../_ui/ClampedSummary";
 
 // Selection state is per section rather than one shared set: the three
 // sections take different actions (mark reviewed vs approve/reject), so a
@@ -466,9 +467,15 @@ function ReviewRow({
           <Favicon url={linkUrl} faviconUrl={faviconUrl} fills={fills} alt={item.name || fallbackName} />
           {item.name || fallbackName}
         </span>
-        <p className="review-summary">
-          {item.summary || <span className="summary-empty">No summary. The AI pass didn&apos;t complete.</span>}
-        </p>
+        {/* The summary is what this queue asks you to judge, so a clamped one
+            needs a way to read the rest: More, as a resource row has. */}
+        {item.summary ? (
+          <ClampedSummary className="review-summary" text={item.summary} />
+        ) : (
+          <p className="review-summary">
+            <span className="summary-empty">No summary. The AI pass didn&apos;t complete.</span>
+          </p>
+        )}
         <div className="card-tags">
           {(item.tags || []).map((tag, i) => (
             <span className={`chip${tag.is_approved ? "" : " chip-pending"}`} key={i}>

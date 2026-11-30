@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { GripVertical, Plus } from "lucide-react";
+import { formatCount } from "@/lib/formatCount";
 
 // One group's tags, small enough that a big group fits on a screen or two.
 // That is what makes dragging one onto another possible at all: as full-width
@@ -114,8 +115,10 @@ export default function TagBoard({ families, empty, selected, onToggle, onMerge,
       onClick={() => !swallowClick.current && onToggle(tag.id)}
     >
       <GripVertical className="tag-tile-grip" size={14} aria-hidden="true" />
-      <span className="tag-tile-name">{tag.label}</span>
-      {tag.here > 0 && <span className="tag-tile-count">{tag.here}</span>}
+      <span className="tag-tile-name" data-tip={tag.label.length > 22 ? tag.label : undefined}>
+        {tag.label}
+      </span>
+      {tag.here > 0 && <span className="tag-tile-count">{formatCount(tag.here)}</span>}
     </button>
   );
 
@@ -150,7 +153,7 @@ export default function TagBoard({ families, empty, selected, onToggle, onMerge,
               {drag.ids.length > 1 ? (
                 <span className="tag-ghost-more">+{drag.ids.length - 1}</span>
               ) : (
-                drag.count > 0 && <span className="tag-tile-count">{drag.count}</span>
+                drag.count > 0 && <span className="tag-tile-count">{formatCount(drag.count)}</span>
               )}
             </div>
           </div>,

@@ -1,5 +1,6 @@
 "use client";
 import { latestCapture } from "@/lib/captures";
+import { formatCount } from "@/lib/formatCount";
 
 // A collection reads as a stack rather than a row: one hero cover with three
 // smaller ones beneath, so the card shows what's inside before you open it.
@@ -32,7 +33,7 @@ export default function CollectionCard({ collection, resolve }) {
 
       <span className="collection-card-name">{collection.name}</span>
       <span className="collection-card-meta">
-        {collection.item_count} {collection.item_count === 1 ? "item" : "items"}
+        {formatCount(collection.item_count)} {collection.item_count === 1 ? "item" : "items"}
       </span>
     </a>
   );

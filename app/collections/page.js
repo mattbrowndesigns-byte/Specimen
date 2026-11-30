@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import UtilityBar from "../_ui/UtilityBar";
 import CollectionCard, { makeResolver } from "../_ui/CollectionCard";
 import SiteFooter from "../_ui/SiteFooter";
+import { COLLECTION_NAME_MAX } from "@/lib/textLimits";
 
 export default function CollectionsPage() {
   const [collections, setCollections] = useState(null);
@@ -103,6 +104,7 @@ export default function CollectionsPage() {
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
+            maxLength={COLLECTION_NAME_MAX}
             placeholder="New collection name…"
             disabled={busy}
           />

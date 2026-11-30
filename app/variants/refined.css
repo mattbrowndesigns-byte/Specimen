@@ -3173,3 +3173,154 @@
 :where(:root[data-variant="refined"] :is(button, select):disabled) {
   color: var(--text);
 }
+
+/* ---- Worst-case data (break-ui pass, 2026-11-30) -------------------------
+   Every rule here was found by feeding real-but-awkward data through the dev
+   server's worst-case switch (app/_ui/DevFixtures.js): unbroken domains and
+   file names, a 30-character group name, a single tag wider than its card, a
+   phone. Each was measured broken before and measured fixed after. */
+:root[data-variant="refined"] {
+  /* A word with no spaces in it -- a domain, a camera file name, a German
+     compound -- has nowhere to wrap, so it ran off its row and the page
+     scrolled sideways. `anywhere` breaks only when there is no other choice. */
+  & .headline-item .row-name,
+  & .resource-title,
+  & .tag-label,
+  & .review-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* In a headline row the domain is secondary, so it is what gives way: one
+     line, shortened, never pushing the arrow out of the row. */
+  & .headline-item .row-domain {
+    min-width: 0;
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  & .headline-item .row-name {
+    flex: 0 1 auto;
+  }
+
+  & .headline-item > :is(.favicon-badge, .visit, .row-actions, .save-actions) {
+    flex-shrink: 0;
+  }
+
+  /* A chip that is the only one TagRow could keep is shortened rather than
+     dropped; the full word is its tooltip. */
+  & .card-tags .chip.chip-cut {
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* The review queue wraps its chips instead of trimming them, so one wider
+     than the column is shortened in place. inline-block, because ellipsis
+     never applies to a flex container's own text. */
+  & .review-info .chip {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* A group name at its 30-character limit pushed its count past the rail. */
+  & .tag-rail-item > span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  & .tag-rail-item .tag-rail-count {
+    flex-shrink: 0;
+  }
+
+  /* A save with no name of its own shows its domain in the title field, in
+     the muted grey rather than the browser's own placeholder grey. */
+  & .name-input::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+  }
+
+  /* The review queue's summary opens in place, like a resource row's. */
+  & .review-summary.is-open {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 640px) {
+  :root[data-variant="refined"] {
+    /* The headline row has no room for a domain on a phone, any more than
+       the list row does (which already hides it). */
+    & .headline-item .row-domain {
+      display: none;
+    }
+
+    /* A review row was a tick, a 180px picture, a text column and a button in
+       one flex line, and on a phone the text column got what was left: 0px.
+       It is a grid there instead -- tick, picture and button across the top,
+       the name, summary and tags full width beneath. A row with no picture (a
+       resource) keeps its text beside the tick. */
+    & .review-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      column-gap: 12px;
+      row-gap: 12px;
+    }
+
+    & .review-row > .select-box {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    & .review-row > .review-thumb {
+      grid-column: 2;
+      grid-row: 1;
+      width: min(var(--row-thumb-w), 100%);
+    }
+
+    & .review-row > button {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    & .review-row > .review-info {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    & .review-row:not(:has(> .review-thumb)) > .review-info {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    /* A suggested tag's label took its full width and pushed Reject off the
+       screen; the group name beside it held a 110px minimum it can't spare. */
+    & .tag-row .tag-facet {
+      min-width: 0;
+    }
+
+    /* And the label wraps to a line of its own under them, full width, rather
+       than breaking "confidentialité" in two in an 80px column. */
+    & .tag-row:has(> .tag-actions) {
+      flex-wrap: wrap;
+    }
+
+    & .tag-row:has(> .tag-actions) > .tag-label {
+      order: 1;
+      flex-basis: 100%;
+    }
+
+    & .tag-row:has(> .tag-actions) > .tag-actions {
+      margin-left: auto;
+    }
+  }
+}

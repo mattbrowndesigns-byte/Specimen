@@ -9,6 +9,7 @@ import { cropUrl } from "@/lib/addItem";
 import { useDemoHold, useIsDemo } from "./demoState";
 import useFileDrop, { DropOverlay } from "./useFileDrop";
 import { describeComponents, startComponentUpload, useUploads } from "./uploads";
+import { displayDomain } from "@/lib/displayDomain";
 
 const ADAPTER = {
   kind: "component",
@@ -20,7 +21,7 @@ const ADAPTER = {
   meta: (c) => {
     if (!c.source_url) return "Uploaded";
     try {
-      return new URL(c.source_url).hostname.replace(/^www\./, "");
+      return displayDomain(new URL(c.source_url).hostname.replace(/^www\./, ""));
     } catch {
       return c.source_url;
     }

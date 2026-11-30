@@ -5,6 +5,7 @@ import SaveActions from "./SaveActions";
 import { KIND, KINDS } from "./kinds";
 import Favicon from "./Favicon";
 import { ClipBadge } from "./VisualMedia";
+import { formatCount } from "@/lib/formatCount";
 
 // A plain grid of mixed sites, components and resources, for the pages that
 // show a hand-picked set rather than a browsable library: favorites and one
@@ -57,7 +58,7 @@ export default function RecordGrid({ entries, emptyMessage, onRemove, removeLabe
             <span className="tab-label" data-label={KIND[kind].label}>
               {KIND[kind].label}
             </span>
-            <span className="tab-count">{count}</span>
+            <span className="tab-count">{formatCount(count)}</span>
           </button>
         ))}
       </div>

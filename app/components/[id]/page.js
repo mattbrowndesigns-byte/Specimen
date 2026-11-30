@@ -197,6 +197,7 @@ export default function ComponentDetailPage({ params }) {
             alt={component.name || "Component"}
           />
           <TitleField
+            placeholder="Untitled component"
             value={nameDraft}
             onChange={setNameDraft}
             onCommit={() => nameDraft !== component.name && saveField("name", nameDraft)}

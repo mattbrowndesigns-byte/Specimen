@@ -6,6 +6,7 @@ import { allRows, allRowsIn } from "@/lib/paging";
 import { loadGroups, missing } from "@/lib/tagGroupsData";
 import { claimStarter, withStarterMark } from "@/lib/tagStarters";
 import { KIND_IDS, slugify } from "@/lib/tagGroups";
+import { TAG_LABEL_MAX, tooLong } from "@/lib/textLimits";
 
 // The tags this account has and the groups they're in. A starter word nothing
 // wears isn't one: the AI reads those from the database, and no page has any
@@ -96,6 +97,9 @@ export async function POST(request) {
   const trimmed = (label || "").trim();
   if (!trimmed) {
     return NextResponse.json({ error: "Label is required" }, { status: 400 });
+  }
+  if (tooLong(trimmed, TAG_LABEL_MAX)) {
+    return NextResponse.json({ error: "A tag can be up to " + TAG_LABEL_MAX + " characters" }, { status: 400 });
   }
 
   const slug = slugify(trimmed);

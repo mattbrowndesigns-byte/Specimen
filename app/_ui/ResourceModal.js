@@ -4,6 +4,7 @@ import { Sparkles, Trash2, X } from "lucide-react";
 import TagCombobox from "./TagCombobox";
 import ModalShell from "./ModalShell";
 import { groupsFor } from "@/lib/tagGroups";
+import { NAME_MAX } from "@/lib/textLimits";
 
 const FACET = "resource_type";
 
@@ -149,7 +150,7 @@ export default function ResourceModal({ resource, allTags, groups, onSaved, onDe
 
         <label className="field">
           <span>Title</span>
-          <input value={title} onChange={(e) => setTitle(e.target.value)} />
+          <input value={title} maxLength={NAME_MAX} onChange={(e) => setTitle(e.target.value)} />
         </label>
 
         <a className="resource-modal-link" href={resource.url} target="_blank" rel="noopener noreferrer">

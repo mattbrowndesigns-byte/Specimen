@@ -1,5 +1,6 @@
 "use client";
 import { X } from "lucide-react";
+import { formatCount } from "@/lib/formatCount";
 
 // "8 sites" never said which 8. Search here filters live, so there is no
 // submit to mark the moment the results changed: the count quietly becomes a
@@ -16,7 +17,7 @@ export default function ResultCount({ count, noun, query, onClear }) {
   return (
     <span className="result-count">
       <span>
-        {count} {count === 1 ? noun : `${noun}s`}
+        {formatCount(count)} {count === 1 ? noun : `${noun}s`}
       </span>
       {term && (
         <>

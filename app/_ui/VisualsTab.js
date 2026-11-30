@@ -16,6 +16,7 @@ import { startVisualUpload, useUploads } from "./uploads";
 import { useDemoVisuals, useIsDemo } from "./demoState";
 
 import { GAP, SEQUENCE_KEY, SIZES, MasonrySkeleton, layout, useColumns } from "./masonry";
+import { formatCount } from "@/lib/formatCount";
 
 // Same three sizes and icons as the other tabs' card grids.
 const SIZE_OPTIONS = [
@@ -308,7 +309,7 @@ export default function VisualsTab({ allTags, groups, incomingQuery, onIncomingU
               onClick={() => toggle(tag.id)}
             >
               {tag.label}
-              <span className="chip-count">{tag.count}</span>
+              <span className="chip-count">{formatCount(tag.count)}</span>
             </button>
           ))}
         </div>

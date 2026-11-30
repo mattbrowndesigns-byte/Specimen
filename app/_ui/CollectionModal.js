@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Plus, X } from "lucide-react";
 import ModalShell from "./ModalShell";
+import { COLLECTION_NAME_MAX } from "@/lib/textLimits";
+import { formatCount } from "@/lib/formatCount";
 
 // "Add this to a collection": the list is a set of toggles rather than a form
 // you submit, so each row writes immediately and Done just closes. Creating a
@@ -107,6 +109,7 @@ export default function CollectionModal({ kind, id, name, onClose }) {
           className="search-input"
           ref={inputRef}
           placeholder="Filter or name a new collection…"
+          maxLength={COLLECTION_NAME_MAX}
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
           autoFocus
@@ -127,7 +130,7 @@ export default function CollectionModal({ kind, id, name, onClose }) {
                 <span className="collection-option-text">
                   <strong>{collection.name}</strong>
                   <small>
-                    {collection.item_count} {collection.item_count === 1 ? "item" : "items"}
+                    {formatCount(collection.item_count)} {collection.item_count === 1 ? "item" : "items"}
                   </small>
                 </span>
               </button>

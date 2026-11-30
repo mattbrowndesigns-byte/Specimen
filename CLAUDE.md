@@ -2264,7 +2264,10 @@ under it. Refined's capsule rule for header buttons excludes `.copy-ai button`.
 A lone icon button in a header row (Share on a collection) gets a filled 36px
 circle.
 
-**A site badge never comes up empty.** `Favicon.js` asks gstatic for 128px when
+**A site badge never comes up empty.** The letter is the first letter of the
+name in any script, a whole grapheme (`\p{L}`, `Intl.Segmenter`): it used to
+take the first plain A-Z letter, so "Đặng" was badged N.
+`Favicon.js` asks gstatic for 128px when
 drawing (stored URLs say 64, soft in the 44px header badge on a 2x screen),
 scales a filled mark 1.08 so a disc drawn inside its square meets the border,
 and with no image at all draws the name's first letter on `hsl(hue 42% 40%)`,
@@ -2909,6 +2912,42 @@ cap: the plain `site` / `component` / `resource` / `tag` list reads and the
 
 The MCP server's own `allRows` in `lib/mcp/library.js` was written before `lib/paging.js` and
 does the same walk, so there are two copies of it; it is safe to point it at the shared one.
+
+**There is a worst-case data switch on the dev server, and layouts get checked
+against it.** `app/_ui/DevFixtures.js` wraps `fetch` and rewrites the real
+responses from `/api/sites`, `/api/resources`, `/api/tags`, `/api/collections`
+and a record's own route: the first rows of each list get one awkward value
+apiece (a 64-character domain, a German compound, Japanese, Arabic, emoji with
+markup in it, no name, a broken icon, one tag wider than its card), and there
+are Empty, One and 1,284-row positions too. `?data=worst` on any URL, or the
+switch at the foot of the page; it stays in sessionStorage. Patches are keyed
+by record id, so a card and its own page agree. It goes through the demo pass
+and changes only what the browser is handed, so it writes nothing. The root
+layout `require`s it behind the NODE_ENV test rather than importing it: an
+import shipped the whole fake library to production, unused, and the require
+lets the build drop it. The first run (2026-11-30) found fourteen problems; the
+one worth remembering is that the review queue gave its text column 0px on a
+phone and nobody saw, because the demo's queue is empty. Empty demo data hides
+layouts the same way kind data does.
+
+**Three small helpers came out of it, and new code uses them.**
+`lib/textLimits.js` is the one list of name lengths (120 for a save's name or
+title, 80 for a collection, 60 for a tag), read by the field's `maxLength` and
+the route that stores it; names the app writes itself are `clip`ped, names a
+person typed are refused. `lib/displayDomain.js` turns an `xn--` domain back
+into its script for display only -- stored values and links keep the ASCII.
+`lib/formatCount.js` puts the separator in a count (1,284). And a save with no
+name of its own is called by its domain, which is then not printed a second
+time beside itself.
+
+**Long words need `overflow-wrap: anywhere`, and the rest of that block is
+where they got it.** The end of `refined.css` holds the worst-case fixes: a
+name, title or tag label that is one unbroken word breaks rather than pushing
+its row off the screen, a headline row's domain is what gives way (and is
+hidden on a phone, like the list row's), a review row is a grid at 640px and
+under, and a lone chip too wide for its card is shortened with its word as a
+tooltip (`TagRow`'s `cut`) instead of leaving "+1 more" on its own. The
+Original was left as it is, being frozen.
 
 ## Local environment
 

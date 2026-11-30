@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import ModalShell from "./ModalShell";
+import { formatCount } from "@/lib/formatCount";
 import {
   CUSTOM_LIMIT,
   GROUP_KINDS,
@@ -102,7 +103,7 @@ export function MergeDialog({ tags, onMerge, onClose }) {
               onClick={() => setName(tag.label)}
             >
               {tag.label}
-              <span className="chip-count">{tag.usage_count || 0}</span>
+              <span className="chip-count">{formatCount(tag.usage_count || 0)}</span>
             </button>
           ))}
         </div>

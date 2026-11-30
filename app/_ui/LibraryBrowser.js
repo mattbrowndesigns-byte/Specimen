@@ -24,6 +24,7 @@ import AddMenu from "./AddMenu";
 import FeatureRotator from "./FeatureRotator";
 import TagRow from "./TagRow";
 import LibrarySkeleton from "./LibrarySkeleton";
+import { formatCount } from "@/lib/formatCount";
 
 const VIEWS = [
   { id: "cards", label: "Cards", Icon: LayoutGrid },
@@ -281,7 +282,7 @@ export default function LibraryBrowser({
               onClick={() => toggleTag(tag.id)}
             >
               {tag.label}
-              <span className="chip-count">{tag.usage_count || 0}</span>
+              <span className="chip-count">{formatCount(tag.usage_count || 0)}</span>
             </button>
           ))}
         </div>
@@ -467,7 +468,7 @@ export default function LibraryBrowser({
                   <a className="row-name" href={adapter.href(item)}>
                     {adapter.name(item)}
                   </a>
-                  <span className="row-domain">{adapter.meta(item)}</span>
+                  {adapter.meta(item) && <span className="row-domain">{adapter.meta(item)}</span>}
                 </span>
                 {item.summary && <p className="row-summary">{item.summary}</p>}
                 <TagRow tags={item.tags || []} href={adapter.href(item)} max={ROW_TAG_LIMIT} />
@@ -513,7 +514,7 @@ export default function LibraryBrowser({
               <a className="row-name stretch-link" href={adapter.href(item)}>
                 {adapter.name(item)}
               </a>
-              <span className="row-domain">{adapter.meta(item)}</span>
+              {adapter.meta(item) && <span className="row-domain">{adapter.meta(item)}</span>}
               {adapter.externalUrl(item) && (
                 <a
                   className="visit"
@@ -536,7 +537,7 @@ export default function LibraryBrowser({
             Load More
           </button>
           <span className="load-more-count">
-            Showing {page.length} of {ordered.length}
+            Showing {formatCount(page.length)} of {formatCount(ordered.length)}
           </span>
         </div>
       )}

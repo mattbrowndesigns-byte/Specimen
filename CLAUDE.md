@@ -2949,6 +2949,26 @@ under, and a lone chip too wide for its card is shortened with its word as a
 tooltip (`TagRow`'s `cut`) instead of leaving "+1 more" on its own. The
 Original was left as it is, being frozen.
 
+**Only the first tooltip waits.** `Tooltips.js` holds the 250ms beat for the
+first tip in a run; after that the next one shows at once and without its fade
+(`app-tip-instant`) while the pointer keeps moving between controls, for
+`WARM_MS` (400) past the last one so the gap between two icons doesn't break
+the run. A press, a scroll or focus leaving ends it. Touch still gets nothing.
+
+**Menus grow out of their button, and close instantly.** Add, the bell, the
+More menus and Sort take `refined-pop`: 150ms from 96% and transparent, on
+`--ease-out` (`cubic-bezier(0.23, 1, 0.32, 1)`), from their top-right corner
+because that is where each is pinned. Export for AI's menu sets its own origin
+in `CopyForAI.js`, since it can open leftwards or above. The empty library's
+centred Add has its own keyframe that carries the `translateX(-50%)`, or it
+would slide in sideways; on a phone the bar's sheets drop 6px instead. Not the
+search suggestions: they open on every focus, and a thing seen that often
+shouldn't move. Dialogs keep opening from the centre. A new popover pinned
+somewhere else needs its own `transform-origin`, and one positioned with a
+transform needs its own keyframe. Paused frames can't be judged in a hidden
+Browser pane, which freezes animations: step them with `getAnimations()` and
+`currentTime` instead.
+
 ## Local environment
 
 - `git push` is blocked by the sandbox on this machine. Commit normally, then

@@ -22,7 +22,14 @@ import { createPortal } from "react-dom";
 // doesn't flash every name; below the control, or above it near the bottom of
 // the window; on keyboard focus as well as hover. Touch gets nothing: a tap is
 // a press, and a tooltip that appears under a finger is one you can't read.
+//
+// The beat is for the first tip only. Once one has shown, the next appears at
+// once and without its fade, for as long as the pointer keeps moving between
+// controls -- reading along a row of icons shouldn't cost 250ms an icon. The
+// gap between two icons hides the tip for a moment, so "warm" lasts WARM_MS
+// past the last one; a click, a scroll or leaving the window ends it outright.
 const DELAY_MS = 250;
+const WARM_MS = 400;
 const GAP = 8;
 
 export default function Tooltips() {
@@ -30,39 +37,51 @@ export default function Tooltips() {
   const timer = useRef(null);
   const current = useRef(null);
   const node = useRef(null);
+  // When a tip was last on screen, or 0 once something has ended the run.
+  const warmUntil = useRef(0);
+  const showing = useRef(false);
 
   useEffect(() => {
-    function hide() {
+    // `keepWarm` is true only when the pointer has simply moved off a control;
+    // anything else (a press, a scroll, focus leaving) means the next tip waits.
+    function hide(keepWarm = false) {
       clearTimeout(timer.current);
       current.current = null;
+      warmUntil.current = keepWarm === true && showing.current ? Date.now() + WARM_MS : 0;
+      showing.current = false;
       setTip(null);
     }
 
     function show(el) {
       if (current.current === el) return;
       clearTimeout(timer.current);
+      const warm = showing.current || Date.now() < warmUntil.current;
       current.current = el;
       setTip(null);
-      timer.current = setTimeout(() => {
+      const place = () => {
         if (current.current !== el || !el.isConnected) return;
         const text = el.getAttribute("data-tip");
         if (!text) return;
         const rect = el.getBoundingClientRect();
         const below = rect.bottom + 48 < window.innerHeight;
+        showing.current = true;
         setTip({
           text,
           x: rect.left + rect.width / 2,
           y: below ? rect.bottom + GAP : rect.top - GAP,
           below,
+          instant: warm,
         });
-      }, DELAY_MS);
+      };
+      if (warm) place();
+      else timer.current = setTimeout(place, DELAY_MS);
     }
 
     function onOver(e) {
       if (e.pointerType === "touch") return;
       const el = e.target.closest?.("[data-tip]");
       if (el) show(el);
-      else if (current.current) hide();
+      else if (current.current) hide(true);
     }
 
     function onFocus(e) {
@@ -119,7 +138,7 @@ export default function Tooltips() {
   return createPortal(
     <div
       ref={node}
-      className={`app-tip${tip.below ? "" : " app-tip-above"}`}
+      className={`app-tip${tip.below ? "" : " app-tip-above"}${tip.instant ? " app-tip-instant" : ""}`}
       style={{ left: tip.x, top: tip.y }}
       role="tooltip"
     >

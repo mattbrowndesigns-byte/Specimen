@@ -185,9 +185,14 @@ export default function CopyForAI({ url, label = "Export for AI", className = ""
     if (left < minLeft) left = b.left;
     left = Math.max(minLeft, Math.min(left, maxRight - w));
     let top = b.bottom + 6;
-    if (top + h > window.innerHeight - 8 && b.top - 6 - h > 8) top = b.top - 6 - h;
+    const above = top + h > window.innerHeight - 8 && b.top - 6 - h > 8;
+    if (above) top = b.top - 6 - h;
     menu.style.left = `${left}px`;
     menu.style.top = `${top}px`;
+    // It grows out of its button (refined.css, refined-pop), wherever the
+    // placement above put it: the button's centre, on the edge facing it.
+    const originX = Math.min(Math.max(b.left + b.width / 2 - left, 0), w);
+    menu.style.transformOrigin = `${Math.round(originX)}px ${above ? "100%" : "0"}`;
     menu.style.visibility = "visible";
   }, [menuOpen]);
   useLayoutEffect(() => {

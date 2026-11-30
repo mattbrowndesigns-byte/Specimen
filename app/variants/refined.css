@@ -3324,3 +3324,77 @@
     }
   }
 }
+
+/* ---- Menus open from their button, tooltips stop waiting (2026-11-30) ----
+   Two details from Emil Kowalski's design-engineering notes, taken because
+   Kivli already followed the rest of them. */
+:root[data-variant="refined"] {
+  /* A strong ease-out: moving at once, settling slowly. --ease starts
+     gently, which is right for a colour change and slow for something that
+     appears because you pressed for it. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* A menu grows out of the button that opened it, from 96% and faded,
+     never from nothing. Each is pinned under its button's right edge, so
+     that corner is the origin. 150ms: a menu is opened tens of times a
+     session, and anything slower reads as the app being slow. Not the
+     search suggestions, which open on every focus of the field. Closing is
+     instant, as it should be for something you dismiss. */
+  & :is(.add-pop, .more-pop, .bell-pop, .sort-pop) {
+    transform-origin: top right;
+    animation: refined-pop 0.15s var(--ease-out);
+  }
+
+  /* The empty library's big Add is centred under its button by a translate,
+     which the animation must carry or the menu would slide in sideways. */
+  & .add-menu-hero .add-pop {
+    transform-origin: top center;
+    animation-name: refined-pop-centred;
+  }
+
+  /* Export for AI's menu is placed by CopyForAI.js, which also sets its
+     origin to wherever its button actually is -- it can open leftwards or
+     above near an edge. */
+
+  /* The second tooltip in a run appears without the fade, so moving along a
+     row of icons reads each name at once (Tooltips.js, WARM_MS). */
+  & .app-tip.app-tip-instant {
+    animation: none;
+  }
+}
+
+@keyframes refined-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes refined-pop-centred {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.96);
+  }
+}
+
+/* On a phone the bar's menu and bell hang from the bar edge to edge, so
+   they come down from the top rather than out of a corner. */
+@media (max-width: 640px) {
+  :root[data-variant="refined"] .utility-bar :is(.more-pop, .bell-pop) {
+    transform-origin: top center;
+    animation-name: refined-sheet-down;
+  }
+}
+
+@keyframes refined-sheet-down {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-variant="refined"] :is(.add-pop, .more-pop, .bell-pop, .sort-pop) {
+    animation: none;
+  }
+}

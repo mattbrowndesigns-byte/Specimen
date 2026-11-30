@@ -230,7 +230,11 @@ export function resolveColours(tokens) {
     probe.style.color = `var(${name})`;
     host.appendChild(probe);
     const colour = parseColour(getComputedStyle(probe).color);
-    if (colour && getComputedStyle(probe).color !== "rgb(1, 2, 3)") out[name] = alias ? { ...colour, alias: true } : colour;
+    // `ref` is the token it stands for. A semantic token pointing at a primitive
+    // is the system working, not two names for one colour; the page tells the
+    // two apart with PRIMITIVE in tokens.js.
+    if (colour && getComputedStyle(probe).color !== "rgb(1, 2, 3)")
+      out[name] = alias ? { ...colour, alias: true, ref: value.slice(4, -1) } : colour;
   }
   host.remove();
   return out;

@@ -35,8 +35,120 @@
    Every rule is under :root[data-variant="refined"]. The Original is the
    absence of that attribute, so it renders from globals.css alone. */
 
+/* Primitives
+   ---------------------------------------------------------------------------
+   Every colour the design uses, once, named for what it is rather than what it
+   is for. Nothing in a rule reads these: the semantic tokens below do, and the
+   rules read those. Three tiers -- primitive, semantic, component -- with the
+   last kept small on purpose (--control-h, --row-thumb-w, --card-min-*), since
+   one brand and hand-written CSS make the class itself the component layer.
+
+   The number is the colour's lightness, L* x 10, the same idea as Material's
+   tones: --gray-1000 is white, --gray-17 nearly black, and two greys a few
+   points apart look a few points apart. It is measured, not a round ladder,
+   because the values came first and moving any of them would have changed
+   what is on screen. Where two sit within a point (955 and 956, 228 and 232)
+   that is a merge waiting to be decided, not a scale.
+
+   Primitives don't change with the theme -- dark mode points the same jobs at
+   other steps. A hex can't carry an alpha, so the handful a rule uses at
+   partial opacity have a -rgb twin. */
+:root[data-variant="refined"] {
+  --gray-1000: #fff;
+  --gray-1000-rgb: 255, 255, 255;
+  --gray-987: #fbfbfd;
+  --gray-966: #f5f5f7;
+  --gray-956: #f2f2f5;
+  --gray-956-rgb: 242, 242, 245;
+  --gray-955: #f2f2f3;
+  --gray-942: #eeeef2;
+  --gray-942-rgb: 238, 238, 242;
+  --gray-935: #ececf0;
+  --gray-910: #e5e5e9;
+  --gray-900: #e2e2e7;
+  --gray-893: #e0e0e4;
+  --gray-843: #d2d2d7;
+  --gray-764: #bcbcc2;
+  --gray-757: #babac1;
+  --gray-653: #9e9ea6;
+  --gray-388: #5b5b61;
+  --gray-317: #4a4a51;
+  --gray-299: #46464b;
+  --gray-246: #3a3a3f;
+  --gray-232: #37373c;
+  --gray-228: #36363a;
+  --gray-181: #2c2c30;
+  --gray-172: #2a2a2e;
+  --gray-163: #28282c;
+  --gray-133: #222225;
+  --gray-114: #1e1e21;
+  --gray-108: #1d1d1f;
+  --gray-104: #1c1c1f;
+  --gray-79: #17171a;
+  --gray-73: #161618;
+  --gray-73-rgb: 22, 22, 24;
+  --gray-55: #121214;
+  --gray-55-rgb: 18, 18, 20;
+  --gray-51: #111113;
+  --gray-51-rgb: 17, 17, 19;
+  --gray-28: #0a0a0b;
+  --gray-17: #060607;
+  --gray-17-rgb: 6, 6, 7;
+
+  --purple-935: #f0eaf7;
+  --purple-935-rgb: 240, 234, 247;
+  --purple-564: #9a6ef0;
+  --purple-564-rgb: 154, 110, 240;
+  --purple-445: #7b4bd8;
+  --purple-445-rgb: 123, 75, 216;
+  --purple-249: #4a2d6b;
+  --purple-134: #2b1b3d;
+  --purple-93: #211430;
+  --purple-93-rgb: 33, 20, 48;
+
+  --orange-745: #ffa06b;
+  --orange-710: #ff9153;
+  --orange-651: #ff7353;
+  --orange-592: #f0603c;
+  --orange-592-rgb: 240, 96, 60;
+  --orange-552: #e8502e;
+  --orange-552-rgb: 232, 80, 46;
+  --orange-486: #cf421f;
+  --orange-471: #c93f1d;
+  --orange-419: #b53517;
+
+  --red-971: #fdf5f4;
+  --red-937: #fbe9e6;
+  --red-855: #edcfca;
+  --red-646: #ff6f61;
+  --red-447: #c0392b;
+  --red-244: #55302b;
+  --red-151: #37201d;
+  --red-114: #2b1a18;
+
+  --amber-961: #fff3d6;
+  --amber-930: #ffe9b8;
+  --amber-832: #f2ca7c;
+  --amber-442: #8a6100;
+  --amber-244: #4a3714;
+  --amber-186: #3a2b0f;
+
+  --green-978: #f2fbf4;
+  --green-870: #bfe3c6;
+  --green-796: #86d79b;
+  --green-397: #1f6b33;
+  --green-346: #245c34;
+  --green-143: #12291a;
+}
+
 /* Tokens
    ---------------------------------------------------------------------------
+   The semantic tier: each a job, each pointing at a primitive. The Original
+   still writes hex here (globals.css), and the brand and status tokens used
+   to come from there; they are restated below so this design reads one
+   palette. That means both blocks must name them -- a token set here and not
+   in the dark block would beat the Original's dark value and stay light.
+
    Elevated's palette, which read crisper than the first Refined one in use. Dark
    goes nearly black at the page -- not #000, which turns screenshots of white
    websites into lightboxes -- so a card or a panel has room to read as raised,
@@ -48,47 +160,78 @@
    themes, because a capture's own white or black edge otherwise vanishes into
    whichever page shares its colour. */
 :root[data-variant="refined"] {
-  --bg: #fbfbfd;
-  --surface: #fff;
-  --surface-rgb: 255, 255, 255;
+  --bg: var(--gray-987);
+  --surface: var(--gray-1000);
+  --surface-rgb: var(--gray-1000-rgb);
   /* Seven greys between the page and the borders differed by one to four
      shades in light mode, so some are now another's name. Where dark mode
      needs them apart (wells sit below the page there, and a screenshot
      needs its own ground) only the light value moved. */
   --surface-soft: var(--surface-hover);
-  --surface-sunken: #eeeef2;
-  --surface-sunken-rgb: 238, 238, 242;
-  --surface-hover: #f2f2f5;
+  --surface-sunken: var(--gray-942);
+  --surface-sunken-rgb: var(--gray-942-rgb);
+  --surface-hover: var(--gray-956);
 
   --chip-bg: var(--field-bg);
-  --chip-strong-bg: #e5e5e9;
-  --field-bg: #eeeef2;
+  --chip-strong-bg: var(--gray-910);
+  --field-bg: var(--gray-942);
 
-  --border-soft: #ececf0;
-  --border: #e2e2e7;
-  --border-strong: #d2d2d7;
-  --border-strong-hover: #bcbcc2;
+  --border-soft: var(--gray-935);
+  --border: var(--gray-900);
+  --border-strong: var(--gray-843);
+  --border-strong-hover: var(--gray-764);
 
-  --text: #1d1d1f;
+  --text: var(--gray-108);
   /* Three text greys, not five. Body copy was one shade off titles, and the
      faintest failed contrast on a chip (4.42 against 4.5). */
   --text-body: var(--text);
-  --text-secondary: #46464b;
-  --text-muted: #5b5b61;
+  --text-secondary: var(--gray-299);
+  --text-muted: var(--gray-388);
   --text-faint: var(--text-muted);
 
-  --invert-bg: #1d1d1f;
-  --invert-bg-hover: #36363a;
+  --invert-bg: var(--gray-108);
+  --invert-bg-hover: var(--gray-228);
+  --invert-text: var(--gray-1000);
+  --invert-text-rgb: var(--gray-1000-rgb);
+  --tip-bg: var(--gray-181);
+  --tip-text: var(--gray-955);
+  --letter-text: var(--gray-1000);
+
+  --accent: var(--orange-552);
+  --accent-rgb: var(--orange-552-rgb);
+  --accent-hover: var(--orange-486);
+  --accent-text: var(--gray-1000);
+  --accent-solid: var(--orange-471);
+  --accent-solid-hover: var(--orange-419);
+  --accent-solid-text: var(--gray-1000);
+  --brand-ink: var(--purple-93);
+  --brand-ink-rgb: var(--purple-93-rgb);
+  --ramp-deep: var(--purple-134);
+  --ramp-mid: var(--purple-445);
+  --ramp-mid-rgb: var(--purple-445-rgb);
+  --ramp-warm: var(--orange-552);
+  --ramp-lit: var(--orange-710);
+
+  --danger: var(--red-447);
+  --danger-bg: var(--red-971);
+  --danger-bg-hover: var(--red-937);
+  --danger-border: var(--red-855);
+  --warn-bg: var(--amber-961);
+  --warn-bg-hover: var(--amber-930);
+  --warn-text: var(--amber-442);
+  --ok-bg: var(--green-978);
+  --ok-border: var(--green-870);
+  --ok-text: var(--green-397);
 
   --overlay: rgba(12, 12, 14, 0.4);
 
-  --stage: #f2f2f5;
-  --stage-rgb: 242, 242, 245;
+  --stage: var(--gray-956);
+  --stage-rgb: var(--gray-956-rgb);
 
   /* The selected segment of every segmented control -- view, size,
      desktop/mobile -- which in the original took --surface and so in dark mode
      sat *darker* than its own track, reading as pressed in. */
-  --seg-active: #fff;
+  --seg-active: var(--gray-1000);
   --seg-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 0 0 0.5px rgba(0, 0, 0, 0.05);
   --hairline: rgba(0, 0, 0, 0.07);
   --ring: rgba(var(--accent-rgb), 0.55);
@@ -142,40 +285,65 @@
 }
 
 :root[data-variant="refined"][data-theme="dark"] {
-  --bg: #0a0a0b;
-  --surface: #161618;
-  --surface-rgb: 22, 22, 24;
+  --bg: var(--gray-28);
+  --surface: var(--gray-73);
+  --surface-rgb: var(--gray-73-rgb);
   --surface-soft: var(--surface-hover);
-  --surface-sunken: #060607;
-  --surface-sunken-rgb: 6, 6, 7;
-  --surface-hover: #222225;
+  --surface-sunken: var(--gray-17);
+  --surface-sunken-rgb: var(--gray-17-rgb);
+  --surface-hover: var(--gray-133);
 
   --chip-bg: var(--field-bg);
-  --chip-strong-bg: #2a2a2e;
-  --field-bg: #1c1c1f;
+  --chip-strong-bg: var(--gray-172);
+  --field-bg: var(--gray-104);
 
-  --border-soft: #1e1e21;
-  --border: #28282c;
-  --border-strong: #37373c;
-  --border-strong-hover: #4a4a51;
+  --border-soft: var(--gray-114);
+  --border: var(--gray-163);
+  --border-strong: var(--gray-232);
+  --border-strong-hover: var(--gray-317);
 
-  --text: #f5f5f7;
+  --text: var(--gray-966);
   --text-body: var(--text);
-  --text-secondary: #babac1;
-  --text-muted: #9e9ea6;
+  --text-secondary: var(--gray-757);
+  --text-muted: var(--gray-653);
   --text-faint: var(--text-muted);
 
-  --invert-bg: #f5f5f7;
-  --invert-bg-hover: #e0e0e4;
-  --invert-text: #111113;
-  --invert-text-rgb: 17, 17, 19;
+  --invert-bg: var(--gray-966);
+  --invert-bg-hover: var(--gray-893);
+  --invert-text: var(--gray-51);
+  --invert-text-rgb: var(--gray-51-rgb);
+
+  --accent: var(--orange-592);
+  --accent-rgb: var(--orange-592-rgb);
+  --accent-hover: var(--orange-651);
+  --accent-solid: var(--orange-592);
+  --accent-solid-hover: var(--orange-651);
+  --accent-solid-text: var(--gray-79);
+  --brand-ink: var(--purple-935);
+  --brand-ink-rgb: var(--purple-935-rgb);
+  --ramp-deep: var(--purple-249);
+  --ramp-mid: var(--purple-564);
+  --ramp-mid-rgb: var(--purple-564-rgb);
+  --ramp-warm: var(--orange-592);
+  --ramp-lit: var(--orange-745);
+
+  --danger: var(--red-646);
+  --danger-bg: var(--red-114);
+  --danger-bg-hover: var(--red-151);
+  --danger-border: var(--red-244);
+  --warn-bg: var(--amber-186);
+  --warn-bg-hover: var(--amber-244);
+  --warn-text: var(--amber-832);
+  --ok-bg: var(--green-143);
+  --ok-border: var(--green-346);
+  --ok-text: var(--green-796);
 
   --overlay: rgba(0, 0, 0, 0.64);
 
-  --stage: #121214;
-  --stage-rgb: 18, 18, 20;
+  --stage: var(--gray-55);
+  --stage-rgb: var(--gray-55-rgb);
 
-  --seg-active: #3a3a3f;
+  --seg-active: var(--gray-246);
   --seg-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
   --hairline: rgba(255, 255, 255, 0.07);
   --pop-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.07), 0 10px 28px rgba(0, 0, 0, 0.45);

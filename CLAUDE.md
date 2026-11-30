@@ -2726,6 +2726,25 @@ values with the hover and field greys but stay their own tokens, because dark mo
 them apart. The design page skips a bare `var()` alias when it counts look-alikes. Text
 now has three greys, and all three pass on every fill.
 
+**Refined's colours are three tiers, and the third is small on purpose.** The
+first block of `refined.css` is the primitives: every colour once, named
+`--gray-956`, `--orange-552`, where the number is L* x 10 (Material's tones),
+so 1000 is white and the gap between two names is how far apart they look.
+Measured, not a round ladder, because the values came first. The semantic
+tokens point at them (`--surface-sunken: var(--gray-942)`), dark mode points
+the same jobs at other steps, and no rule reads a primitive directly. A
+colour a rule uses at an alpha needs a `-rgb` twin on the primitive too. The
+brand and status tokens used to come from `globals.css`; Refined restates them
+in BOTH blocks, because one set only in the light block (0,2,0, later in the
+cascade) beats the Original's dark value and stays light in dark mode. The
+component tier is the few shared numbers (`--control-h`, `--card-min-*`,
+`--row-thumb-w`): with one brand and hand-written CSS the class is the
+component layer, so don't add a token per property. The Original still writes
+hex and stays frozen. `PRIMITIVE` in `app/design/tokens.js` is how /design
+tells a primitive pointer from an alias; a new hue needs adding there. Swapped
+in with zero visual change, checked by every element's computed colour on 14
+demo screens in both themes, before and after (4,222 elements, identical).
+
 **Unavailable and working are two states, and every control has both.** The end of
 `refined.css` holds them: anything `:disabled` is at half strength, and a disabled button
 with `aria-busy` keeps its label readable and breathes. So a button whose label turns into

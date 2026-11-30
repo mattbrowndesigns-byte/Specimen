@@ -841,3 +841,58 @@
   outline: 2px solid var(--ring);
   outline-offset: 1px;
 }
+
+/* The primitive tier: one strip per hue, lightest first. */
+.ds-points {
+  color: var(--text-faint);
+}
+
+.ds-ramp + .ds-ramp {
+  margin-top: 18px;
+}
+
+.ds-ramp-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.ds-ramp-head code {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ds-ramp-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 8px;
+}
+
+.ds-ramp-step {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+.ds-ramp-step i {
+  height: 44px;
+  margin-bottom: 4px;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+}
+
+.ds-ramp-step strong {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.ds-ramp-step .ds-gap {
+  align-self: flex-start;
+  font-size: 10px;
+}

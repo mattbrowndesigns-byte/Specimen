@@ -1,3 +1,15 @@
+// The primitive tier: every colour once, named for its lightness (L* x 10).
+// Nothing in a rule reads these; the semantic tokens below do.
+export const PRIMITIVE = /^--(gray|purple|orange|red|amber|green)-\d+$/;
+export const PRIMITIVE_HUES = [
+  { hue: "gray", note: "Surfaces, lines and words, both themes." },
+  { hue: "purple", note: "The wordmark and the cool end of the progress ramp." },
+  { hue: "orange", note: "The accent, the main button, the warm end of the ramp." },
+  { hue: "red", note: "Destructive actions and errors." },
+  { hue: "amber", note: "Waiting for review." },
+  { hue: "green", note: "Done." },
+];
+
 // What each token is for. The values come from the stylesheets; only the words
 // are kept here, and a token with no words shows up as not described.
 export const TOKEN_GROUPS = [

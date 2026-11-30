@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { safeValue } from "@/lib/designOverrides";
 import { contrast, countValues, distance, over, rawColours, toHex } from "./readStyles";
-import { PAIRS, PROPOSED_RADIUS, PROPOSED_SPACE, TOKEN_GROUPS, TYPE_ROLES, TYPE_SCALE } from "./tokens";
+import { PAIRS, PRIMITIVE, PRIMITIVE_HUES, PROPOSED_RADIUS, PROPOSED_SPACE, TOKEN_GROUPS, TYPE_ROLES, TYPE_SCALE } from "./tokens";
 import { ICONS } from "./icons.generated";
 import { Gap, Panes, Section, ValueBars } from "./ui";
 
@@ -19,7 +19,8 @@ export function Overview({ rules, tokens, colours, gaps }) {
   const facts = useMemo(() => {
     const near = nearlyTheSame(colours.light).length + nearlyTheSame(colours.dark).length;
     return [
-      { n: Object.keys(colours.light).length, label: "named colors" },
+      { n: Object.keys(colours.light).filter((n) => !PRIMITIVE.test(n)).length, label: "named colors" },
+      { n: Object.keys(colours.light).filter((n) => PRIMITIVE.test(n)).length, label: "primitives they point at" },
       { n: near, label: "pairs you couldn’t tell apart", bad: near > 0 },
       { n: rawColours(rules).length, label: "colors typed by hand", bad: true },
       { n: sizes(rules).length, label: "text sizes typed by hand", bad: true },
@@ -58,11 +59,14 @@ const FAMILIES = [["Surfaces", "Fills"], ["Borders"], ["Text"], ["Brand"], ["Inv
   TOKEN_GROUPS.filter((g) => names.includes(g.name)).flatMap((g) => Object.keys(g.tokens))
 );
 
+// A semantic token pointing at a primitive is a colour in its own right here;
+// one pointing at another semantic token is the same colour on purpose.
+const standsAlone = (c) => c && (!c.alias || PRIMITIVE.test(c.ref));
+
 function nearlyTheSame(colours) {
   const out = [];
   for (const family of FAMILIES) {
-    // A name that is only another name is the same colour on purpose.
-    const names = family.filter((n) => colours[n]?.a === 1 && !colours[n].alias);
+    const names = family.filter((n) => colours[n]?.a === 1 && standsAlone(colours[n]));
     for (let i = 0; i < names.length; i++)
       for (let j = i + 1; j < names.length; j++) {
         const d = distance(colours[names[i]], colours[names[j]]);
@@ -91,6 +95,7 @@ function Swatch({ name, purpose, uses, live, colours, overrides, tokens, setToke
         <small>
           {uses ? `${uses} ${uses === 1 ? "use" : "uses"}` : <Gap>Not used in the styles</Gap>}
         </small>
+        <Points light={live.light[name]} dark={live.dark[name]} />
       </div>
       {open && (
         <div className="ds-swatch-edit">
@@ -107,6 +112,70 @@ function Swatch({ name, purpose, uses, live, colours, overrides, tokens, setToke
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+// Which primitive a semantic token points at, in each theme.
+const pointsAt = (value) => /^var\((--[\w-]+)\)$/.exec(value || "")?.[1];
+function Points({ light, dark }) {
+  const [l, d] = [pointsAt(light), pointsAt(dark)].map((n) => (n && PRIMITIVE.test(n) ? n : null));
+  if (!l && !d) return null;
+  return (
+    <small className="ds-points">
+      <code>{l || "–"}</code>
+      {d !== l && (
+        <>
+          {" · "}
+          <code>{d || "–"}</code>
+        </>
+      )}
+    </small>
+  );
+}
+
+function Primitives({ colours, live }) {
+  // How many jobs point at each primitive, either theme.
+  const users = {};
+  for (const theme of ["light", "dark"])
+    for (const [name, value] of Object.entries(live[theme])) {
+      const ref = pointsAt(value);
+      if (ref && PRIMITIVE.test(ref) && !PRIMITIVE.test(name) && !name.endsWith("-rgb")) (users[ref] ||= new Set()).add(name);
+    }
+  return (
+    <div className="ds-group">
+      <h3>Primitives</h3>
+      <p className="ds-note">
+        Every color once, named for its lightness: L* × 10, so 1000 is white and two steps a few points apart look a few points
+        apart. Nothing in the styles reads these. The jobs below point at them, and dark mode points the same jobs at other steps.
+      </p>
+      {PRIMITIVE_HUES.map(({ hue, note }) => {
+        const names = Object.keys(colours.light)
+          .filter((n) => n.startsWith(`--${hue}-`) && PRIMITIVE.test(n))
+          .sort((a, b) => parseInt(b.split("-").pop()) - parseInt(a.split("-").pop()));
+        if (!names.length) return null;
+        return (
+          <div className="ds-ramp" key={hue}>
+            <div className="ds-ramp-head">
+              <code>{hue}</code>
+              <span>{note}</span>
+            </div>
+            <div className="ds-ramp-steps">
+              {names.map((n) => {
+                const who = [...(users[n] || [])];
+                return (
+                  <div key={n} className="ds-ramp-step" data-tip={who.length ? who.join(", ") : "Nothing points at this"}>
+                    <i style={{ background: `var(${n})` }} />
+                    <strong>{n.split("-").pop()}</strong>
+                    <span>{toHex(colours.light[n])}</span>
+                    {who.length ? <small>{who.length} {who.length === 1 ? "job" : "jobs"}</small> : <Gap>Unused</Gap>}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -146,12 +215,13 @@ function TokenField({ label, value, colour, changed, onChange, onReset }) {
 export function Colours(props) {
   const { rules, live, colours, uses, themes } = props;
   const described = new Set(TOKEN_GROUPS.flatMap((g) => Object.keys(g.tokens)));
-  const rest = Object.keys(colours.light).filter((n) => !described.has(n) && !n.endsWith("-rgb"));
+  const rest = Object.keys(colours.light).filter((n) => !described.has(n) && !n.endsWith("-rgb") && !PRIMITIVE.test(n));
   const raw = useMemo(() => rawColours(rules), [rules]);
   const near = useMemo(() => ({ light: nearlyTheSame(colours.light), dark: nearlyTheSame(colours.dark) }), [colours]);
 
   return (
     <Section id="colour" title="Color" note="Left half is light, right half is dark. Press a swatch to change it.">
+      <Primitives colours={colours} live={live} />
       {TOKEN_GROUPS.map((group) => (
         <div className="ds-group" key={group.name}>
           <h3>{group.name}</h3>
